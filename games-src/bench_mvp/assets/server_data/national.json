@@ -1,0 +1,23 @@
+{
+  "_note": "대표팀 대회(SPEC 5-12, api-spec 13장 P26). 주기 규칙으로 해마다 대회를 만들고, editions에 확인한 개최지·일정만 덮어쓴다. 개최지·일정은 2026-11 기준 기억에 의존한 값이라 사용자가 공식 발표로 다시 확인해야 한다. 모르는 값은 비워 두면 서버가 '가상 개최지 ○○시'·'YYYY년 ○월 (가상 일정)'으로 채운다(NationalTeam.fictionalHost/fictionalDates).",
+  "series": [
+    { "type": "OLYMPICS",   "name": "올림픽 농구",           "firstYear": 2028, "every": 4, "countries": ["KR", "US"], "minAge": 18, "maxAge": 45, "games": 6, "aMatch": false, "priority": 1 },
+    { "type": "WORLDCUP",   "name": "FIBA 농구 월드컵",       "firstYear": 2027, "every": 4, "countries": ["KR", "US"], "minAge": 18, "maxAge": 45, "games": 8, "aMatch": true,  "priority": 2 },
+    { "type": "ASIANGAMES", "name": "아시안게임 농구",        "firstYear": 2026, "every": 4, "countries": ["KR"],       "minAge": 18, "maxAge": 45, "games": 6, "aMatch": false, "priority": 3 },
+    { "type": "ASIACUP",    "name": "FIBA 아시아컵",          "firstYear": 2029, "every": 4, "countries": ["KR"],       "minAge": 18, "maxAge": 45, "games": 6, "aMatch": true,  "priority": 4 },
+    { "type": "AMERICUP",   "name": "FIBA 아메리컵",          "firstYear": 2029, "every": 4, "countries": ["US"],       "minAge": 18, "maxAge": 45, "games": 6, "aMatch": true,  "priority": 4 },
+    { "type": "U19",        "name": "FIBA U19 농구 월드컵",   "firstYear": 2027, "every": 2, "countries": ["KR", "US"], "minAge": 16, "maxAge": 19, "games": 7, "aMatch": false, "priority": 5 }
+  ],
+  "editions": {
+    "ASIANGAMES-2026": { "host": "일본 아이치·나고야", "dates": "2026년 9월 19일~10월 4일" },
+    "WORLDCUP-2027":   { "host": "카타르",             "dates": "2027년 8월 27일~9월 12일" },
+    "OLYMPICS-2028":   { "host": "미국 로스앤젤레스",   "dates": "2028년 7월 14일~7월 30일" },
+    "ASIANGAMES-2030": { "host": "카타르 도하" },
+    "OLYMPICS-2032":   { "host": "호주 브리즈번",       "dates": "2032년 7월 23일~8월 8일" },
+    "ASIANGAMES-2034": { "host": "사우디아라비아 리야드" }
+  },
+  "selection": {
+    "KR": { "adult": 64, "youth": 54 },
+    "US": { "adult": 84, "youth": 66 }
+  }
+}

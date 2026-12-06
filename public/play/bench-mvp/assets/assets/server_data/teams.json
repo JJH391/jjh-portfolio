@@ -1,0 +1,339 @@
+{
+  "_note": "실제 KBL 10개·NBA 30개 구단. 2025-26 정규리그 최종 순위 기준으로 strength(1~5)를 정했다(KBL 챔피언 KCC는 4). id는 DB(careers.team_id, offers.team_id, contracts.team_id)에 저장되므로 바꾸지 않는다. logoFile이 null이면 앱은 약어 원형 폴백. 로고 파일은 사용 허락과 출처를 확인한 뒤에만 추가한다.",
+  "leagues": [
+    {
+      "id": "KBL",
+      "name": "KBL",
+      "division": "1부 리그",
+      "country": "KR"
+    },
+    {
+      "id": "NBA",
+      "name": "NBA",
+      "division": "1부 리그",
+      "country": "US"
+    }
+  ],
+  "teams": [
+    {
+      "id": "kbl-01",
+      "league": "KBL",
+      "name": "창원 LG 세이커스",
+      "short": "LG",
+      "strength": 5,
+      "logoFile": null
+    },
+    {
+      "id": "kbl-02",
+      "league": "KBL",
+      "name": "안양 정관장 레드부스터스",
+      "short": "정관",
+      "strength": 5,
+      "logoFile": null
+    },
+    {
+      "id": "kbl-03",
+      "league": "KBL",
+      "name": "원주 DB 프로미",
+      "short": "DB",
+      "strength": 4,
+      "logoFile": null
+    },
+    {
+      "id": "kbl-04",
+      "league": "KBL",
+      "name": "서울 SK 나이츠",
+      "short": "SK",
+      "strength": 4,
+      "logoFile": null
+    },
+    {
+      "id": "kbl-05",
+      "league": "KBL",
+      "name": "고양 소노 스카이거너스",
+      "short": "소노",
+      "strength": 3,
+      "logoFile": null
+    },
+    {
+      "id": "kbl-06",
+      "league": "KBL",
+      "name": "부산 KCC 이지스",
+      "short": "KCC",
+      "strength": 4,
+      "logoFile": null
+    },
+    {
+      "id": "kbl-07",
+      "league": "KBL",
+      "name": "수원 KT 소닉붐",
+      "short": "KT",
+      "strength": 3,
+      "logoFile": null
+    },
+    {
+      "id": "kbl-08",
+      "league": "KBL",
+      "name": "울산 현대모비스 피버스",
+      "short": "모비",
+      "strength": 2,
+      "logoFile": null
+    },
+    {
+      "id": "kbl-09",
+      "league": "KBL",
+      "name": "대구 한국가스공사 페가수스",
+      "short": "가스",
+      "strength": 2,
+      "logoFile": null
+    },
+    {
+      "id": "kbl-10",
+      "league": "KBL",
+      "name": "서울 삼성 썬더스",
+      "short": "삼성",
+      "strength": 1,
+      "logoFile": null
+    },
+    {
+      "id": "nba-01",
+      "league": "NBA",
+      "name": "오클라호마시티 썬더",
+      "short": "OKC",
+      "strength": 5,
+      "logoFile": null
+    },
+    {
+      "id": "nba-02",
+      "league": "NBA",
+      "name": "샌안토니오 스퍼스",
+      "short": "SAS",
+      "strength": 5,
+      "logoFile": null
+    },
+    {
+      "id": "nba-03",
+      "league": "NBA",
+      "name": "디트로이트 피스턴스",
+      "short": "DET",
+      "strength": 5,
+      "logoFile": null
+    },
+    {
+      "id": "nba-04",
+      "league": "NBA",
+      "name": "보스턴 셀틱스",
+      "short": "BOS",
+      "strength": 5,
+      "logoFile": null
+    },
+    {
+      "id": "nba-05",
+      "league": "NBA",
+      "name": "덴버 너기츠",
+      "short": "DEN",
+      "strength": 4,
+      "logoFile": null
+    },
+    {
+      "id": "nba-06",
+      "league": "NBA",
+      "name": "뉴욕 닉스",
+      "short": "NYK",
+      "strength": 4,
+      "logoFile": null
+    },
+    {
+      "id": "nba-07",
+      "league": "NBA",
+      "name": "LA 레이커스",
+      "short": "LAL",
+      "strength": 4,
+      "logoFile": null
+    },
+    {
+      "id": "nba-08",
+      "league": "NBA",
+      "name": "클리블랜드 캐벌리어스",
+      "short": "CLE",
+      "strength": 4,
+      "logoFile": null
+    },
+    {
+      "id": "nba-09",
+      "league": "NBA",
+      "name": "휴스턴 로키츠",
+      "short": "HOU",
+      "strength": 4,
+      "logoFile": null
+    },
+    {
+      "id": "nba-10",
+      "league": "NBA",
+      "name": "미네소타 팀버울브스",
+      "short": "MIN",
+      "strength": 4,
+      "logoFile": null
+    },
+    {
+      "id": "nba-11",
+      "league": "NBA",
+      "name": "토론토 랩터스",
+      "short": "TOR",
+      "strength": 3,
+      "logoFile": null
+    },
+    {
+      "id": "nba-12",
+      "league": "NBA",
+      "name": "애틀랜타 호크스",
+      "short": "ATL",
+      "strength": 3,
+      "logoFile": null
+    },
+    {
+      "id": "nba-13",
+      "league": "NBA",
+      "name": "필라델피아 세븐티식서스",
+      "short": "PHI",
+      "strength": 3,
+      "logoFile": null
+    },
+    {
+      "id": "nba-14",
+      "league": "NBA",
+      "name": "올랜도 매직",
+      "short": "ORL",
+      "strength": 3,
+      "logoFile": null
+    },
+    {
+      "id": "nba-15",
+      "league": "NBA",
+      "name": "피닉스 선즈",
+      "short": "PHX",
+      "strength": 3,
+      "logoFile": null
+    },
+    {
+      "id": "nba-16",
+      "league": "NBA",
+      "name": "샬럿 호네츠",
+      "short": "CHA",
+      "strength": 3,
+      "logoFile": null
+    },
+    {
+      "id": "nba-17",
+      "league": "NBA",
+      "name": "마이애미 히트",
+      "short": "MIA",
+      "strength": 3,
+      "logoFile": null
+    },
+    {
+      "id": "nba-18",
+      "league": "NBA",
+      "name": "포틀랜드 트레일블레이저스",
+      "short": "POR",
+      "strength": 3,
+      "logoFile": null
+    },
+    {
+      "id": "nba-19",
+      "league": "NBA",
+      "name": "LA 클리퍼스",
+      "short": "LAC",
+      "strength": 3,
+      "logoFile": null
+    },
+    {
+      "id": "nba-20",
+      "league": "NBA",
+      "name": "골든스테이트 워리어스",
+      "short": "GSW",
+      "strength": 2,
+      "logoFile": null
+    },
+    {
+      "id": "nba-21",
+      "league": "NBA",
+      "name": "밀워키 벅스",
+      "short": "MIL",
+      "strength": 2,
+      "logoFile": null
+    },
+    {
+      "id": "nba-22",
+      "league": "NBA",
+      "name": "시카고 불스",
+      "short": "CHI",
+      "strength": 2,
+      "logoFile": null
+    },
+    {
+      "id": "nba-23",
+      "league": "NBA",
+      "name": "뉴올리언스 펠리컨스",
+      "short": "NOP",
+      "strength": 1,
+      "logoFile": null
+    },
+    {
+      "id": "nba-24",
+      "league": "NBA",
+      "name": "댈러스 매버릭스",
+      "short": "DAL",
+      "strength": 1,
+      "logoFile": null
+    },
+    {
+      "id": "nba-25",
+      "league": "NBA",
+      "name": "멤피스 그리즐리스",
+      "short": "MEM",
+      "strength": 1,
+      "logoFile": null
+    },
+    {
+      "id": "nba-26",
+      "league": "NBA",
+      "name": "새크라멘토 킹스",
+      "short": "SAC",
+      "strength": 1,
+      "logoFile": null
+    },
+    {
+      "id": "nba-27",
+      "league": "NBA",
+      "name": "유타 재즈",
+      "short": "UTA",
+      "strength": 1,
+      "logoFile": null
+    },
+    {
+      "id": "nba-28",
+      "league": "NBA",
+      "name": "브루클린 네츠",
+      "short": "BKN",
+      "strength": 1,
+      "logoFile": null
+    },
+    {
+      "id": "nba-29",
+      "league": "NBA",
+      "name": "인디애나 페이서스",
+      "short": "IND",
+      "strength": 1,
+      "logoFile": null
+    },
+    {
+      "id": "nba-30",
+      "league": "NBA",
+      "name": "워싱턴 위저즈",
+      "short": "WAS",
+      "strength": 1,
+      "logoFile": null
+    }
+  ]
+}

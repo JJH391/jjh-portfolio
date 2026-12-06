@@ -1,0 +1,360 @@
+{
+  "version": 1,
+  "note": "2차 1묶음 전환점 초안(api-spec 9-2, P13~P15). 효과 키: speed, shooting, passing, dribbling, defense, physical(화면 이름 점프력, ±1~2), morale(±1~2), fame(+1). paths: SCHOOL, UNIVERSITY, PROFESSIONAL. 실존 인물 이름을 쓰지 않는다.",
+  "events": [
+    {"key": "shooting_coach", "kind": "growth", "title": "슈팅 전문 코치의 특별 훈련",
+     "text": "슈팅 코치가 방과 후와 쉬는 날에 따로 봐 주겠다고 해요. 대신 쉬는 시간이 줄어요.",
+     "condition": {"minAge": 16, "paths": ["SCHOOL", "UNIVERSITY", "PROFESSIONAL"]},
+     "choices": [
+       {"title": "특별 훈련을 받는다", "hint": "슛 감각이 좋아지지만 몸이 지쳐요.", "effects": {"shooting": 2, "morale": -1}},
+       {"title": "쉬면서 몸을 만든다", "hint": "컨디션을 챙기며 기본기를 다져요.", "effects": {"physical": 1, "morale": 1}}
+     ]},
+    {"key": "sprint_coach", "kind": "growth", "title": "육상 코치의 스프린트 교정",
+     "text": "육상부 코치가 달리는 자세를 고쳐 주겠다고 해요.",
+     "condition": {"minAge": 16, "paths": ["SCHOOL", "UNIVERSITY", "PROFESSIONAL"]},
+     "choices": [
+       {"title": "자세를 처음부터 고친다", "hint": "발이 빨라지지만 한동안 슛 리듬이 흔들려요.", "effects": {"speed": 2, "shooting": -1}},
+       {"title": "지금 자세를 지킨다", "hint": "익숙한 리듬으로 꾸준히 뛰어요.", "effects": {"shooting": 1}}
+     ]},
+    {"key": "altitude_camp", "kind": "growth", "title": "고지대 훈련 캠프",
+     "text": "숨이 턱까지 차는 고지대 캠프에 참가할 기회가 생겼어요.",
+     "condition": {"minAge": 17, "paths": ["UNIVERSITY", "PROFESSIONAL"]},
+     "choices": [
+       {"title": "캠프에 참가한다", "hint": "체력이 붙지만 많이 힘들어요.", "effects": {"physical": 1, "speed": 1, "morale": -1}},
+       {"title": "팀 훈련에 남는다", "hint": "동료들과 손발을 맞춰요.", "effects": {"passing": 1, "morale": 1}}
+     ]},
+    {"key": "boxing_cross", "kind": "growth", "title": "복싱 크로스 트레이닝",
+     "text": "수비 스텝에 도움이 된다며 복싱 체육관을 소개받았어요.",
+     "condition": {"minAge": 16, "paths": ["SCHOOL", "UNIVERSITY", "PROFESSIONAL"]},
+     "choices": [
+       {"title": "복싱을 배운다", "hint": "발놀림과 몸싸움이 단단해져요.", "effects": {"defense": 1, "physical": 1, "dribbling": -1}},
+       {"title": "볼 훈련에 집중한다", "hint": "공 다루는 시간을 지켜요.", "effects": {"dribbling": 1}}
+     ]},
+    {"key": "volleyball_jump", "kind": "growth", "title": "배구부와의 점프 훈련",
+     "text": "배구부 친구가 점프 훈련을 같이 하자고 해요.",
+     "condition": {"minAge": 16, "maxAge": 22, "paths": ["SCHOOL", "UNIVERSITY"]},
+     "choices": [
+       {"title": "같이 뛴다", "hint": "탄력이 붙지만 무릎이 조금 부담돼요.", "effects": {"physical": 2, "morale": -1}},
+       {"title": "가볍게 구경만 한다", "hint": "부상 걱정 없이 친구와 즐거운 시간을 보내요.", "effects": {"morale": 1}}
+     ]},
+    {"key": "personal_trainer", "kind": "growth", "title": "개인 트레이너 고용",
+     "text": "에이전트가 실력 좋은 개인 트레이너를 소개했어요. 비용이 꽤 들어요.",
+     "condition": {"minAge": 19, "paths": ["PROFESSIONAL"]},
+     "choices": [
+       {"title": "트레이너와 계약한다", "hint": "몸 관리가 체계적으로 바뀌어요.", "effects": {"physical": 1, "speed": 1}},
+       {"title": "팀 트레이너로 충분하다", "hint": "팀 프로그램을 믿고 따라가요.", "effects": {"defense": 1, "morale": 1}}
+     ]},
+    {"key": "pilates_offer", "kind": "growth", "title": "필라테스 수업 권유",
+     "text": "팀 물리치료사가 유연성과 코어를 위해 필라테스를 해보라고 권해요.",
+     "condition": {"minAge": 16, "paths": ["SCHOOL", "UNIVERSITY", "PROFESSIONAL"]},
+     "choices": [
+       {"title": "필라테스를 시작한다", "hint": "몸의 균형이 좋아지고 부드러워져요.", "effects": {"dribbling": 1, "physical": 1, "morale": 1}},
+       {"title": "그 시간에 볼 훈련을 한다", "hint": "공을 다루는 감각이 더 다져져요.", "effects": {"dribbling": 2}}
+     ]},
+    {"key": "video_step", "kind": "growth", "title": "영상 분석에서 찾은 한 걸음",
+     "text": "경기 영상을 돌려 보다가 수비할 때 첫 걸음이 늦다는 걸 알았어요.",
+     "condition": {"minAge": 16, "paths": ["SCHOOL", "UNIVERSITY", "PROFESSIONAL"]},
+     "choices": [
+       {"title": "수비 스텝을 고친다", "hint": "수비가 좋아지지만 공격 연습 시간이 줄어요.", "effects": {"defense": 2, "shooting": -1}},
+       {"title": "공격 장점을 더 키운다", "hint": "잘하는 걸 더 잘하게 만들어요.", "effects": {"shooting": 1}}
+     ]},
+    {"key": "analyst_session", "kind": "growth", "title": "전력 분석관과의 개인 세션",
+     "text": "전력 분석관이 상대 수비를 읽는 법을 따로 알려 주겠대요.",
+     "condition": {"minAge": 18, "paths": ["UNIVERSITY", "PROFESSIONAL"]},
+     "choices": [
+       {"title": "세션을 듣는다", "hint": "패스 길이 더 잘 보여요.", "effects": {"passing": 2, "morale": -1}},
+       {"title": "코트에서 몸으로 익힌다", "hint": "경기 감각으로 부딪혀 봐요.", "effects": {"speed": 1}}
+     ]},
+    {"key": "data_app", "kind": "growth", "title": "개인 데이터 분석 앱",
+     "text": "슛 위치와 성공률을 기록해 주는 앱을 써 보라는 권유를 받았어요.",
+     "condition": {"minAge": 16, "paths": ["SCHOOL", "UNIVERSITY", "PROFESSIONAL"]},
+     "choices": [
+       {"title": "매일 기록한다", "hint": "약한 구역을 찾아 슛을 다듬어요.", "effects": {"shooting": 1, "passing": 1, "morale": -1}},
+       {"title": "감을 믿는다", "hint": "숫자보다 자신감을 지켜요.", "effects": {"morale": 2}}
+     ]},
+    {"key": "offseason_camp", "kind": "growth", "title": "개인 전지훈련",
+     "text": "비시즌에 혼자 따뜻한 곳으로 전지훈련을 떠날 수 있어요.",
+     "condition": {"minAge": 19, "paths": ["UNIVERSITY", "PROFESSIONAL"]},
+     "choices": [
+       {"title": "전지훈련을 떠난다", "hint": "몸을 끌어올리지만 쉬지 못해요.", "effects": {"physical": 1, "shooting": 1, "morale": -1}},
+       {"title": "가족과 휴식한다", "hint": "마음을 충전해요.", "effects": {"morale": 2}}
+     ]},
+    {"key": "senior_practice", "kind": "growth", "title": "형들 팀 훈련 합류",
+     "text": "선배들 연습에 끼어 보라는 감독의 말을 들었어요. 몸싸움이 훨씬 거칠어요.",
+     "condition": {"minAge": 16, "maxAge": 18, "paths": ["SCHOOL"]},
+     "choices": [
+       {"title": "선배들 사이에서 버틴다", "hint": "몸이 단단해지지만 자신감이 흔들릴 수 있어요.", "effects": {"physical": 1, "defense": 1, "morale": -1}},
+       {"title": "동기들과 연습한다", "hint": "편하게 기본기를 쌓아요.", "effects": {"dribbling": 1, "morale": 1}}
+     ]},
+    {"key": "afterschool_lesson", "kind": "growth", "title": "방과 후 개인 레슨",
+     "text": "부모님이 방과 후 농구 개인 레슨을 알아 오셨어요.",
+     "condition": {"minAge": 16, "maxAge": 18, "paths": ["SCHOOL"]},
+     "choices": [
+       {"title": "레슨을 받는다", "hint": "드리블이 좋아지지만 공부와 쉼이 줄어요.", "effects": {"dribbling": 2, "morale": -1}},
+       {"title": "학교 훈련만 한다", "hint": "친구들과 함께하는 시간을 지켜요.", "effects": {"passing": 1, "morale": 1}}
+     ]},
+    {"key": "set_play_role", "kind": "career", "title": "세트플레이 전담 제안",
+     "text": "감독이 작전 타임 뒤 마지막 공격을 맡아 보겠냐고 물어요.",
+     "condition": {"minAge": 17, "paths": ["SCHOOL", "UNIVERSITY", "PROFESSIONAL"]},
+     "choices": [
+       {"title": "맡겠다고 한다", "hint": "부담이 크지만 이름을 알릴 기회예요.", "effects": {"shooting": 1, "fame": 1, "morale": -1}},
+       {"title": "동료에게 양보한다", "hint": "팀 분위기가 좋아져요.", "effects": {"passing": 1, "morale": 1}}
+     ]},
+    {"key": "press_break", "kind": "growth", "title": "압박 수비 탈출 훈련",
+     "text": "전면 압박에 공을 자주 뺏긴다는 지적을 받았어요.",
+     "condition": {"minAge": 16, "positions": ["PG", "SG", "SF"], "paths": ["SCHOOL", "UNIVERSITY", "PROFESSIONAL"]},
+     "choices": [
+       {"title": "드리블 압박 훈련을 한다", "hint": "공을 지키는 힘이 생겨요.", "effects": {"dribbling": 2, "speed": -1}},
+       {"title": "빠른 패스로 푼다", "hint": "동료를 활용하는 법을 익혀요.", "effects": {"passing": 1}}
+     ]},
+    {"key": "post_up", "kind": "growth", "title": "포스트업 특훈",
+     "text": "골밑에서 등을 지고 하는 공격을 더 배워 보라는 조언을 들었어요.",
+     "condition": {"minAge": 16, "positions": ["PF", "C"], "paths": ["SCHOOL", "UNIVERSITY", "PROFESSIONAL"]},
+     "choices": [
+       {"title": "포스트업을 배운다", "hint": "골밑에서 강해지지만 발이 조금 무거워져요.", "effects": {"physical": 2, "speed": -1}},
+       {"title": "중거리 슛을 늘린다", "hint": "밖으로 나와 공격하는 길을 넓혀요.", "effects": {"shooting": 1}}
+     ]},
+    {"key": "three_form", "kind": "growth", "title": "3점 슛 폼 교정",
+     "text": "슛 릴리스가 느리다며 폼을 바꿔 보자는 제안을 받았어요.",
+     "condition": {"minAge": 16, "paths": ["SCHOOL", "UNIVERSITY", "PROFESSIONAL"]},
+     "choices": [
+       {"title": "폼을 바꾼다", "hint": "길게 보면 슛이 좋아지지만 당분간 어색해요.", "effects": {"shooting": 2, "morale": -2}},
+       {"title": "지금 폼을 다듬는다", "hint": "익숙한 폼으로 안정감을 지켜요.", "effects": {"shooting": 1}}
+     ]},
+    {"key": "nutritionist", "kind": "growth", "title": "영양사의 식단 관리",
+     "text": "영양사가 좋아하는 야식을 끊고 식단을 바꾸자고 해요.",
+     "condition": {"minAge": 16, "paths": ["SCHOOL", "UNIVERSITY", "PROFESSIONAL"]},
+     "choices": [
+       {"title": "식단을 지킨다", "hint": "몸이 가벼워지지만 조금 우울해져요.", "effects": {"speed": 1, "physical": 1, "morale": -1}},
+       {"title": "좋아하는 음식은 지킨다", "hint": "즐거움을 잃지 않아요.", "effects": {"morale": 1}}
+     ]},
+    {"key": "sleep_coach", "kind": "growth", "title": "수면 코치의 경고",
+     "text": "밤늦게 휴대폰을 보느라 잠이 부족하다는 경고를 받았어요.",
+     "condition": {"minAge": 16, "paths": ["SCHOOL", "UNIVERSITY", "PROFESSIONAL"]},
+     "choices": [
+       {"title": "일찍 잔다", "hint": "회복이 빨라져 몸이 가벼워요.", "effects": {"speed": 1, "defense": 1}},
+       {"title": "밤 시간을 포기 못 한다", "hint": "친구들과 연락하며 기분은 좋아요.", "effects": {"morale": 1, "physical": -1}}
+     ]},
+    {"key": "weight_program", "kind": "growth", "title": "체중 관리 프로그램",
+     "text": "트레이닝 코치가 점프력과 근력을 늘리는 프로그램을 짜 왔어요.",
+     "condition": {"minAge": 17, "paths": ["UNIVERSITY", "PROFESSIONAL"]},
+     "choices": [
+       {"title": "점프 근력을 키운다", "hint": "높이 뛰고 몸싸움이 강해지지만 조금 느려져요.", "effects": {"physical": 2, "speed": -1}},
+       {"title": "지금 몸을 유지한다", "hint": "빠른 발을 지켜요.", "effects": {"speed": 1}}
+     ]},
+    {"key": "mental_coach", "kind": "relationship", "title": "멘탈 코치와의 상담",
+     "text": "중요한 경기마다 긴장해서 손이 굳는다는 걸 멘탈 코치가 알아챘어요.",
+     "condition": {"minAge": 16, "paths": ["SCHOOL", "UNIVERSITY", "PROFESSIONAL"]},
+     "choices": [
+       {"title": "상담을 받는다", "hint": "마음이 편해지고 슛이 부드러워져요.", "effects": {"morale": 2, "shooting": 1}},
+       {"title": "혼자 이겨 낸다", "hint": "스스로 버티며 단단해져요.", "effects": {"defense": 1, "morale": -1}}
+     ]},
+    {"key": "cryo_room", "kind": "growth", "title": "냉동 치료실 도입",
+     "text": "팀에 냉동 치료실이 생겼어요. 매일 들어가기엔 너무 추워요.",
+     "condition": {"minAge": 20, "paths": ["PROFESSIONAL"]},
+     "choices": [
+       {"title": "매일 들어간다", "hint": "회복이 빨라지지만 괴로워요.", "effects": {"physical": 1, "speed": 1, "morale": -1}},
+       {"title": "가끔만 쓴다", "hint": "무리하지 않고 편하게 지내요.", "effects": {"morale": 1}}
+     ]},
+    {"key": "recovery_routine", "kind": "growth", "title": "나에게 맞는 회복 루틴",
+     "text": "경기 다음 날마다 몸이 무겁다는 걸 느꼈어요. 회복 루틴을 새로 짜 볼까요?",
+     "condition": {"minAge": 16, "paths": ["SCHOOL", "UNIVERSITY", "PROFESSIONAL"]},
+     "choices": [
+       {"title": "스트레칭 루틴을 만든다", "hint": "몸이 유연해져요.", "effects": {"dribbling": 1, "physical": 1}},
+       {"title": "푹 쉬는 날을 늘린다", "hint": "마음이 편해지지만 감각이 조금 무뎌져요.", "effects": {"morale": 2, "shooting": -1}}
+     ]},
+    {"key": "checkup_result", "kind": "injury", "title": "정밀 검진 결과",
+     "text": "검진에서 발목이 조금 약하다는 결과가 나왔어요.",
+     "condition": {"minAge": 16, "paths": ["SCHOOL", "UNIVERSITY", "PROFESSIONAL"]},
+     "choices": [
+       {"title": "보강 운동을 한다", "hint": "발목이 튼튼해지지만 훈련량이 줄어요.", "effects": {"physical": 1, "dribbling": -1}},
+       {"title": "테이핑하고 뛴다", "hint": "지금 리듬을 지켜요.", "effects": {"dribbling": 1, "morale": -1}}
+     ]},
+    {"key": "role_change_talk", "kind": "career", "title": "감독의 역할 변화 제안",
+     "text": "감독이 다음 시즌에는 수비를 먼저 맡아 달라고 해요.",
+     "condition": {"minAge": 17, "paths": ["SCHOOL", "UNIVERSITY", "PROFESSIONAL"]},
+     "choices": [
+       {"title": "수비를 맡는다", "hint": "수비가 늘지만 공격 기회가 줄어요.", "effects": {"defense": 2, "shooting": -1}},
+       {"title": "공격을 계속하고 싶다고 말한다", "hint": "자신감은 지키지만 감독은 아쉬워해요.", "effects": {"shooting": 1, "morale": 1, "defense": -1}}
+     ]},
+    {"key": "rookie_mentor", "kind": "relationship", "title": "신인의 개인 멘토",
+     "text": "새로 들어온 후배가 개인 연습을 같이 해 달라고 부탁해요.",
+     "condition": {"minAge": 22, "paths": ["PROFESSIONAL"]},
+     "choices": [
+       {"title": "멘토가 되어 준다", "hint": "가르치며 시야가 넓어지고 평판이 좋아져요.", "effects": {"passing": 1, "fame": 1, "morale": 1}},
+       {"title": "내 훈련에 집중한다", "hint": "내 실력을 먼저 챙겨요.", "effects": {"shooting": 1}}
+     ]},
+    {"key": "legend_mentoring", "kind": "relationship", "title": "레전드 선배의 멘토링",
+     "text": "은퇴한 팀 레전드가 일주일 동안 개인 지도를 해 주겠대요.",
+     "condition": {"minAge": 18, "paths": ["UNIVERSITY", "PROFESSIONAL"]},
+     "choices": [
+       {"title": "모든 걸 배운다", "hint": "노하우를 얻지만 따라가기 벅차요.", "effects": {"passing": 1, "defense": 1, "morale": -1}},
+       {"title": "조언만 듣는다", "hint": "부담 없이 마음을 다잡아요.", "effects": {"morale": 2}}
+     ]},
+    {"key": "senior_advice", "kind": "relationship", "title": "은퇴한 선배의 충고",
+     "text": "먼저 은퇴한 선배가 몸이 버틸 때 하고 싶은 걸 다 해 보라고 말해요.",
+     "condition": {"minAge": 24, "paths": ["PROFESSIONAL"]},
+     "choices": [
+       {"title": "새 기술에 도전한다", "hint": "새로운 무기가 생기지만 실수도 늘어요.", "effects": {"dribbling": 2, "morale": -1}},
+       {"title": "잘하는 걸 지킨다", "hint": "안정감을 지켜요.", "effects": {"defense": 1, "morale": 1}}
+     ]},
+    {"key": "pro_scout_visit", "kind": "career", "title": "프로 스카우트의 관전",
+     "text": "다음 경기에 프로 스카우트가 온다는 소문이 돌아요.",
+     "condition": {"minAge": 17, "maxAge": 22, "paths": ["SCHOOL", "UNIVERSITY"]},
+     "choices": [
+       {"title": "보여 주려고 무리한다", "hint": "눈에 띄지만 몸이 지쳐요.", "effects": {"shooting": 1, "fame": 1, "physical": -1}},
+       {"title": "평소처럼 뛴다", "hint": "팀 플레이로 신뢰를 쌓아요.", "effects": {"passing": 1, "morale": 1}}
+     ]},
+    {"key": "youth_coach_eye", "kind": "career", "title": "유스 코치의 눈도장",
+     "text": "연령별 대표팀 코치가 연습을 보러 왔어요.",
+     "condition": {"minAge": 16, "maxAge": 19, "paths": ["SCHOOL", "UNIVERSITY"]},
+     "choices": [
+       {"title": "수비로 어필한다", "hint": "성실함이 눈에 띄어요.", "effects": {"defense": 1, "fame": 1}},
+       {"title": "화려한 플레이를 한다", "hint": "기술은 보여 주지만 실수도 나와요.", "effects": {"dribbling": 1, "morale": -1, "fame": 1}}
+     ]},
+    {"key": "coach_watching", "kind": "career", "title": "감독이 지켜보는 기회",
+     "text": "주전 한 명이 다쳐서 이번 주 연습 경기에서 기회를 얻었어요.",
+     "condition": {"minAge": 16, "paths": ["SCHOOL", "UNIVERSITY", "PROFESSIONAL"]},
+     "choices": [
+       {"title": "공격적으로 나선다", "hint": "자신감이 붙지만 실수할 수 있어요.", "effects": {"shooting": 1, "morale": 1, "passing": -1}},
+       {"title": "실수 없이 뛴다", "hint": "감독의 신뢰를 얻어요.", "effects": {"passing": 1, "defense": 1}}
+     ]},
+    {"key": "age_group_camp", "kind": "career", "title": "연령별 대표팀 훈련 캠프 소집",
+     "text": "연령별 대표팀 훈련 캠프에 불려 갔어요. 학교 대회 일정과 겹쳐요.",
+     "condition": {"minAge": 16, "maxAge": 19, "paths": ["SCHOOL", "UNIVERSITY"]},
+     "choices": [
+       {"title": "캠프에 간다", "hint": "높은 수준을 경험하고 이름도 알려져요.", "effects": {"defense": 1, "fame": 1, "morale": -1}},
+       {"title": "학교 대회에 남는다", "hint": "동료들과 함께 뛰어요.", "effects": {"passing": 1, "morale": 1}}
+     ]},
+    {"key": "overseas_camp", "kind": "career", "title": "해외 전지훈련 초청",
+     "text": "해외 학교에서 2주 동안 같이 훈련하자는 초청이 왔어요.",
+     "condition": {"minAge": 16, "maxAge": 22, "paths": ["SCHOOL", "UNIVERSITY"]},
+     "choices": [
+       {"title": "초청에 응한다", "hint": "새로운 스타일을 배우지만 낯설어요.", "effects": {"dribbling": 1, "speed": 1, "morale": -1}},
+       {"title": "국내에 남는다", "hint": "익숙한 환경에서 꾸준히 훈련해요.", "effects": {"shooting": 1}}
+     ]},
+    {"key": "preseason_tour", "kind": "career", "title": "프리시즌 투어",
+     "text": "팀이 프리시즌 해외 투어를 떠나요. 이동이 많아 피곤할 거예요.",
+     "condition": {"minAge": 19, "paths": ["PROFESSIONAL"]},
+     "choices": [
+       {"title": "모든 경기에 나선다", "hint": "이름을 알리지만 지쳐요.", "effects": {"fame": 1, "physical": -1, "shooting": 1}},
+       {"title": "출전 시간을 조절한다", "hint": "시즌을 위해 몸을 아껴요.", "effects": {"physical": 1}}
+     ]},
+    {"key": "finals_trip", "kind": "relationship", "title": "꿈의 무대 직관 여행",
+     "text": "친구가 NBA 파이널 직관 표를 구했다며 같이 가자고 해요.",
+     "condition": {"minAge": 16, "maxAge": 23, "paths": ["SCHOOL", "UNIVERSITY"]},
+     "choices": [
+       {"title": "직관을 다녀온다", "hint": "꿈이 커지고 동기부여가 돼요.", "effects": {"morale": 2, "physical": -1}},
+       {"title": "훈련을 이어 간다", "hint": "꿈은 코트에서 키워요.", "effects": {"shooting": 1}}
+     ]},
+    {"key": "sneaker_sponsor", "kind": "career", "title": "새 농구화 스폰서",
+     "text": "신생 브랜드가 농구화 스폰서를 제안했어요. 아직 발에 잘 안 맞아요.",
+     "condition": {"minAge": 18, "paths": ["UNIVERSITY", "PROFESSIONAL"]},
+     "choices": [
+       {"title": "스폰서를 받는다", "hint": "이름은 알려지지만 신발이 어색해요.", "effects": {"fame": 1, "speed": -1, "morale": 1}},
+       {"title": "익숙한 신발을 신는다", "hint": "발이 편해요.", "effects": {"speed": 1}}
+     ]},
+    {"key": "fan_signing", "kind": "relationship", "title": "팬 사인회",
+     "text": "주말에 팬 사인회가 잡혔어요. 쉬는 날이 하루 줄어요.",
+     "condition": {"minAge": 19, "paths": ["PROFESSIONAL"]},
+     "choices": [
+       {"title": "끝까지 사인한다", "hint": "팬들의 응원이 힘이 돼요.", "effects": {"fame": 1, "morale": 1, "physical": -1}},
+       {"title": "짧게 마치고 쉰다", "hint": "몸을 챙겨요.", "effects": {"physical": 1}}
+     ]},
+    {"key": "documentary", "kind": "career", "title": "다큐멘터리 촬영 제의",
+     "text": "방송사에서 한 시즌을 따라다니는 다큐멘터리를 찍자고 해요.",
+     "condition": {"minAge": 20, "paths": ["PROFESSIONAL"]},
+     "choices": [
+       {"title": "촬영을 허락한다", "hint": "유명해지지만 신경 쓰이는 게 많아요.", "effects": {"fame": 1, "morale": -1, "passing": 1}},
+       {"title": "농구에 집중한다", "hint": "조용히 실력을 쌓아요.", "effects": {"defense": 1}}
+     ]},
+    {"key": "friend_investment", "kind": "relationship", "title": "오랜 친구의 투자 부탁",
+     "text": "오랜 친구가 사업에 투자해 달라고 부탁해요.",
+     "condition": {"minAge": 21, "paths": ["PROFESSIONAL"]},
+     "choices": [
+       {"title": "친구를 돕는다", "hint": "우정은 지키지만 마음이 쓰여요.", "effects": {"morale": -1, "passing": 1}},
+       {"title": "정중히 거절한다", "hint": "마음이 무겁지만 훈련에 집중해요.", "effects": {"shooting": 1, "morale": -1}}
+     ]},
+    {"key": "community_service", "kind": "relationship", "title": "지역 봉사활동 초대",
+     "text": "동네 아이들 농구 교실에 와서 가르쳐 달라는 초대를 받았어요.",
+     "condition": {"minAge": 17, "paths": ["SCHOOL", "UNIVERSITY", "PROFESSIONAL"]},
+     "choices": [
+       {"title": "아이들을 가르친다", "hint": "기본기를 다시 돌아보고 마음이 따뜻해져요.", "effects": {"passing": 1, "morale": 1, "fame": 1}},
+       {"title": "개인 훈련을 한다", "hint": "내 실력을 먼저 챙겨요.", "effects": {"dribbling": 1}}
+     ]},
+    {"key": "school_festival", "kind": "relationship", "title": "학교 축제 무대",
+     "text": "반 친구들이 축제 무대에 같이 서자고 해요. 연습 시간과 겹쳐요.",
+     "condition": {"minAge": 16, "maxAge": 18, "paths": ["SCHOOL"]},
+     "choices": [
+       {"title": "무대에 선다", "hint": "친구들과 추억을 만들어요.", "effects": {"morale": 2, "shooting": -1}},
+       {"title": "연습하러 간다", "hint": "코트에서 땀을 흘려요.", "effects": {"shooting": 1}}
+     ]},
+    {"key": "exam_week", "kind": "relationship", "title": "시험 기간과 훈련",
+     "text": "시험 기간인데 감독은 훈련을 빠지지 말라고 해요.",
+     "condition": {"minAge": 16, "maxAge": 22, "paths": ["SCHOOL", "UNIVERSITY"]},
+     "choices": [
+       {"title": "훈련을 한다", "hint": "실력은 늘지만 성적이 걱정돼요.", "effects": {"defense": 1, "morale": -1}},
+       {"title": "공부에 집중한다", "hint": "마음은 편하지만 감각이 조금 떨어져요.", "effects": {"morale": 1, "speed": -1}}
+     ]},
+    {"key": "sports_car", "kind": "relationship", "title": "스포츠카의 유혹",
+     "text": "첫 큰 연봉을 받자 스포츠카를 사고 싶어졌어요.",
+     "condition": {"minAge": 20, "paths": ["PROFESSIONAL"]},
+     "choices": [
+       {"title": "스포츠카를 산다", "hint": "기분은 최고지만 훈련에 소홀해질 수 있어요.", "effects": {"morale": 2, "physical": -1}},
+       {"title": "참고 훈련 장비를 산다", "hint": "몸에 투자해요.", "effects": {"physical": 1}}
+     ]},
+    {"key": "teammate_birthday", "kind": "relationship", "title": "동료의 생일 파티",
+     "text": "경기 전날 밤 동료의 생일 파티가 열려요.",
+     "condition": {"minAge": 18, "paths": ["UNIVERSITY", "PROFESSIONAL"]},
+     "choices": [
+       {"title": "잠깐 들렀다 온다", "hint": "팀 분위기가 좋아져요.", "effects": {"passing": 1, "morale": 1, "speed": -1}},
+       {"title": "일찍 잔다", "hint": "다음 날 경기에 몸이 가벼워요.", "effects": {"speed": 1}}
+     ]},
+    {"key": "team_rival", "kind": "relationship", "title": "팀 내 라이벌",
+     "text": "같은 포지션의 동료가 주전 자리를 노리고 있어요.",
+     "condition": {"minAge": 16, "paths": ["SCHOOL", "UNIVERSITY", "PROFESSIONAL"]},
+     "choices": [
+       {"title": "정면으로 경쟁한다", "hint": "더 독하게 훈련하지만 분위기가 날카로워져요.", "effects": {"shooting": 1, "defense": 1, "morale": -1}},
+       {"title": "서로 돕는 사이가 된다", "hint": "함께 성장해요.", "effects": {"passing": 1, "morale": 1}}
+     ]},
+    {"key": "long_away_trip", "kind": "growth", "title": "장거리 원정과 시차",
+     "text": "긴 원정 일정 때문에 잠을 제대로 못 자고 있어요.",
+     "condition": {"minAge": 19, "paths": ["PROFESSIONAL"]},
+     "choices": [
+       {"title": "수면 패턴을 엄격히 지킨다", "hint": "컨디션을 지키지만 답답해요.", "effects": {"physical": 1, "morale": -1}},
+       {"title": "동료들과 어울린다", "hint": "즐겁지만 피곤이 쌓여요.", "effects": {"morale": 1, "speed": -1}}
+     ]},
+    {"key": "jinx", "kind": "relationship", "title": "깨지지 않는 징크스",
+     "text": "중요한 경기마다 첫 슛이 안 들어가는 징크스가 생겼어요.",
+     "condition": {"minAge": 17, "paths": ["SCHOOL", "UNIVERSITY", "PROFESSIONAL"]},
+     "choices": [
+       {"title": "루틴을 새로 만든다", "hint": "마음이 편해지고 슛이 안정돼요.", "effects": {"shooting": 1, "morale": 1}},
+       {"title": "징크스를 무시한다", "hint": "신경 쓰지 않고 수비부터 해요.", "effects": {"defense": 1}}
+     ]},
+    {"key": "new_tactic", "kind": "career", "title": "낯선 전술에 적응하는 시간",
+     "text": "새 감독이 빠른 템포의 전술을 들고 왔어요.",
+     "condition": {"minAge": 18, "paths": ["UNIVERSITY", "PROFESSIONAL"]},
+     "choices": [
+       {"title": "전술을 빨리 익힌다", "hint": "빨라지지만 실수가 늘어요.", "effects": {"speed": 2, "passing": -1}},
+       {"title": "내 플레이를 지킨다", "hint": "안정감은 있지만 감독 눈 밖에 날 수 있어요.", "effects": {"passing": 1, "morale": -1}}
+     ]},
+    {"key": "cheer_again", "kind": "relationship", "title": "다시 들려온 응원",
+     "text": "부진하던 시기에 팬들이 응원 걸개를 걸어 줬어요.",
+     "condition": {"minAge": 17, "paths": ["SCHOOL", "UNIVERSITY", "PROFESSIONAL"]},
+     "choices": [
+       {"title": "팬들에게 감사 인사를 한다", "hint": "힘이 나고 팬들과 가까워져요.", "effects": {"morale": 2, "fame": 1}},
+       {"title": "묵묵히 훈련한다", "hint": "말보다 경기로 보답해요.", "effects": {"shooting": 1}}
+     ]},
+    {"key": "focus_change", "kind": "focus", "title": "육성 방향을 바꿔 보자는 코치의 제안",
+     "text": "지금은 {focus} 세트로 키우고 있어요. 코치가 다른 육성 세트를 제안했어요.",
+     "condition": {"minAge": 16, "paths": ["SCHOOL", "UNIVERSITY", "PROFESSIONAL"], "focusYears": 3, "maxSeen": 3, "chance": 0.4},
+     "focusSets": [
+       {"name": "플레이메이킹", "targets": ["PASSING", "DRIBBLING"], "hint": "패스와 드리블을 집중해서 키워요."},
+       {"name": "득점", "targets": ["SHOOTING", "SPEED"], "hint": "슈팅과 스피드를 집중해서 키워요."},
+       {"name": "인사이드", "targets": ["DEFENSE", "PHYSICAL"], "hint": "수비와 점프력을 집중해서 키워요."}
+     ],
+     "choices": [
+       {"title": "{focus} 세트를 유지한다", "hint": "지금 방향을 믿고 계속 키워요.", "effects": {"morale": 1}, "focus": "KEEP"}
+     ]}
+  ]
+}

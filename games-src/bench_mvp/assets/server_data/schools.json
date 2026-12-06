@@ -1,0 +1,22 @@
+{
+  "_note": "1차 가칭 목록(SPEC 5-15, engine-rules.md T2). 실제 학교·대학 목록은 별도 조사 후 이 파일에서만 교체한다. id는 DB(careers.school_id, team_id, offers.team_id)에 저장되므로 바꾸지 않는다. level: HIGH(고교·프렙) 또는 UNIVERSITY. logoFile이 없으면 앱은 첫 글자 원형 폴백.",
+  "schools": [
+    { "id": "kr-yongsan-hs",  "country": "KR", "level": "HIGH", "name": "용산고등학교",   "subtitle": "고교 · 서울",       "logoFile": null },
+    { "id": "kr-sample-hs-2", "country": "KR", "level": "HIGH", "name": "한강고등학교",   "subtitle": "고교 · 서울 (가칭)", "logoFile": null },
+    { "id": "kr-sample-hs-3", "country": "KR", "level": "HIGH", "name": "남부고등학교",   "subtitle": "고교 · 부산 (가칭)", "logoFile": null },
+    { "id": "kr-sample-hs-4", "country": "KR", "level": "HIGH", "name": "중앙고등학교",   "subtitle": "고교 · 대구 (가칭)", "logoFile": null },
+    { "id": "kr-sample-hs-5", "country": "KR", "level": "HIGH", "name": "서해고등학교",   "subtitle": "고교 · 인천 (가칭)", "logoFile": null },
+    { "id": "us-sample-hs-1", "country": "US", "level": "HIGH", "name": "Riverside High School", "subtitle": "고교 · 캘리포니아 (가칭)", "logoFile": null },
+    { "id": "us-sample-hs-2", "country": "US", "level": "HIGH", "name": "Lakeview Prep",         "subtitle": "프렙 · 뉴욕 (가칭)",       "logoFile": null },
+    { "id": "us-sample-hs-3", "country": "US", "level": "HIGH", "name": "Oak Valley Academy",    "subtitle": "프렙 · 텍사스 (가칭)",     "logoFile": null },
+
+    { "id": "kr-univ-1", "country": "KR", "level": "UNIVERSITY", "name": "한빛대학교", "subtitle": "대학 · 서울 (가칭)", "logoFile": null },
+    { "id": "kr-univ-2", "country": "KR", "level": "UNIVERSITY", "name": "새솔대학교", "subtitle": "대학 · 서울 (가칭)", "logoFile": null },
+    { "id": "kr-univ-3", "country": "KR", "level": "UNIVERSITY", "name": "누리대학교", "subtitle": "대학 · 경기 (가칭)", "logoFile": null },
+    { "id": "kr-univ-4", "country": "KR", "level": "UNIVERSITY", "name": "가람대학교", "subtitle": "대학 · 부산 (가칭)", "logoFile": null },
+    { "id": "kr-univ-5", "country": "KR", "level": "UNIVERSITY", "name": "미르대학교", "subtitle": "대학 · 대전 (가칭)", "logoFile": null },
+    { "id": "us-univ-1", "country": "US", "level": "UNIVERSITY", "name": "Eastgate University",   "subtitle": "NCAA (가칭)", "logoFile": null },
+    { "id": "us-univ-2", "country": "US", "level": "UNIVERSITY", "name": "Westbrook State",       "subtitle": "NCAA (가칭)", "logoFile": null },
+    { "id": "us-univ-3", "country": "US", "level": "UNIVERSITY", "name": "Northshore College",    "subtitle": "NCAA (가칭)", "logoFile": null }
+  ]
+}

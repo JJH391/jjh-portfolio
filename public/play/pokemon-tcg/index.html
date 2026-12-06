@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pokémon TCG Simulator</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="./css/style.css">
+  <style>
+    /* 커스텀 스크롤바 감추기 및 특수 효과 CSS */
+    .hide-scrollbar::-webkit-scrollbar { display: none; }
+    .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .toast-enter { animation: slideInRight 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) forwards; }
+    .toast-leave { animation: fadeOutRight 0.5s forwards; }
+    @keyframes slideInRight { 0% { transform: translateX(100%); opacity: 0; } 100% { transform: translateX(0); opacity: 1; } }
+    @keyframes fadeOutRight { 0% { transform: translateX(0); opacity: 1; } 100% { transform: translateX(100%); opacity: 0; } }
+    .jackpot-confetti { position: fixed; z-index: 999; pointer-events: none; animation: fall linear forwards; }
+    @keyframes fall { to { transform: translateY(100vh) rotate(720deg); opacity: 0; } }
+    .battle-log { max-height: 250px; overflow-y: auto; scroll-behavior: smooth; }
+    
+    /* 1:1 거래 선택 효과 CSS */
+    .card-select { cursor: pointer; transition: all 0.2s; border: 2px solid transparent; }
+    .card-select:hover { transform: scale(1.05); }
+    .card-select.selected { border-color: #3b82f6; box-shadow: 0 0 15px #3b82f6; transform: scale(1.05); }
+
+    /* =========================================================
+       ❗ 문서 맨 밑(</html> 바깥)에 빠져있던 CSS 코드 병합 ❗ 
+       ========================================================= */
+    .perspective { perspective: 1000px; }
+    .preserve-3d { transform-style: preserve-3d; }
+    .backface-hidden { backface-visibility: hidden; }
+    .rotate-y-180 { transform: rotateY(180deg); }
+    .transition-flip { transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1); }
+
+    /* 팩 UI 디자인 */
+    .pack-part { background-size: cover; background-position: center; background-repeat: no-repeat; background-color: #1f2937; }
+    .pack-top { clip-path: polygon(0 0, 100% 0, 100% 15%, 0 15%); transition: transform 0.8s ease-in-out, opacity 0.8s ease-in-out; background-image: linear-gradient(135deg, rgba(31, 41, 55, 1), rgba(17, 24, 39, 1)); }
+    .pack-bottom { clip-path: polygon(0 15%, 100% 15%, 100% 100%, 0 100%); transition: opacity 0.5s ease-in-out; background-image: linear-gradient(135deg, rgba(31, 41, 55, 1), rgba(0, 0, 0, 1)); }
+    .tear-animation .pack-top { transform: translate(-60px, -120px) rotate(-25deg); opacity: 0; }
+    .cards-slide-up { animation: slideUp 1s cubic-bezier(0.2, 0.8, 0.2, 1) forwards; }
+    @keyframes slideUp { 0% { transform: translateY(30px); opacity: 0; } 100% { transform: translateY(-100px); opacity: 1; } }
+
+    .level-bar { transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+
+    /* 도파민 연출 효과 */
+    @keyframes shake {
+        0% { transform: translate(1px, 1px) rotate(0deg); } 10% { transform: translate(-2px, -3px) rotate(-1deg); } 20% { transform: translate(-4px, 0px) rotate(1deg); } 30% { transform: translate(4px, 3px) rotate(0deg); } 40% { transform: translate(2px, -2px) rotate(1deg); } 50% { transform: translate(-2px, 3px) rotate(-1deg); } 60% { transform: translate(-4px, 1px) rotate(0deg); } 70% { transform: translate(4px, 1px) rotate(-1deg); } 80% { transform: translate(-2px, -2px) rotate(1deg); } 90% { transform: translate(2px, 3px) rotate(0deg); } 100% { transform: translate(1px, -3px) rotate(-1deg); }
+    }
+    .screen-shake { animation: shake 0.6s cubic-bezier(0.36, 0.07, 0.19, 0.97) both; }
+    .glow-gold { box-shadow: 0 0 20px 5px rgba(255, 215, 0, 0.7); transition: box-shadow 0.3s ease-in-out; }
+    .glow-rainbow { box-shadow: 0 0 30px 10px rgba(255, 0, 255, 0.8), inset 0 0 20px rgba(255, 255, 0, 0.5); animation: rainbow-pulse 1s infinite alternate; }
+    @keyframes rainbow-pulse { 0% { filter: hue-rotate(0deg); transform: scale(1.05); } 100% { filter: hue-rotate(360deg); transform: scale(1.1); box-shadow: 0 0 50px 15px rgba(0, 255, 255, 0.9); } }
+
+    /* 🌟 마우스 연동 3D 틸트 전용 CSS */
+    .perspective-container { perspective: 1200px; }
+    .tilt-card { transition: transform 0.1s ease, box-shadow 0.1s ease; transform-style: preserve-3d; will-change: transform; }
+    .holo-overlay { position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(105deg, transparent 20%, rgba(255,215,0,0.4) 25%, transparent 30%, transparent 70%, rgba(255,255,255,0.4) 75%, transparent 80%); background-size: 200% 200%; mix-blend-mode: color-dodge; opacity: 0; transition: opacity 0.3s; pointer-events: none; z-index: 20; }
+    .tilt-card:hover .holo-overlay { opacity: 1; }
+
+    .holo-effect { position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(105deg, transparent 20%, rgba(255,215,0,0.6) 25%, transparent 30%, transparent 70%, rgba(255,255,255,0.6) 75%, transparent 80%); background-size: 200% 200%; mix-blend-mode: color-dodge; animation: holo 3s infinite linear; z-index: 10; pointer-events: none; }
+    .pixelated { image-rendering: pixelated; }
+    .modal-show { transform: scale(1) !important; opacity: 1 !important; transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+    
+    .rank-highlight { animation: pulse-border 2s infinite; }
+    @keyframes pulse-border { 0% { border-color: rgba(234, 179, 8, 0.5); } 50% { border-color: rgba(234, 179, 8, 1); } 100% { border-color: rgba(234, 179, 8, 0.5); } }
+
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #1f2937; }
+    ::-webkit-scrollbar-thumb { background: #4b5563; border-radius: 4px; }
+  </style>
+</head>
+<body class="bg-gray-900 text-white font-sans min-h-screen flex flex-col overflow-x-hidden transition-colors duration-300">
+
+  <!-- 🔐 로그인/회원가입 화면 (정중앙 완벽 배치) -->
+  <div id="auth-screen" class="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-gray-900 bg-opacity-95 backdrop-blur-md">
+    <div class="bg-gray-800 border border-gray-600 rounded-2xl p-8 max-w-sm w-full shadow-2xl flex flex-col items-center relative overflow-hidden">
+      <div class="absolute top-0 w-full h-2 bg-gradient-to-r from-blue-500 to-purple-600"></div>
+      <img src="https://images.pokemontcg.io/sv3pt5/logo.png" class="h-16 mb-6 object-contain filter drop-shadow-lg">
+      <div id="auth-form-container" class="w-full">
+        <h2 class="text-2xl font-bold mb-4 text-white text-center">TCG 시뮬레이터</h2>
+        <div class="flex w-full border-b border-gray-600 mb-6">
+          <button id="auth-tab-login" onclick="switchAuthTab('login')" class="w-1/2 py-2 text-center font-bold text-blue-400 border-b-2 border-blue-400 transition">로그인</button>
+          <button id="auth-tab-signup" onclick="switchAuthTab('signup')" class="w-1/2 py-2 text-center font-bold text-gray-500 border-b-2 border-transparent hover:text-gray-300 transition">회원가입</button>
+        </div>
+        <div id="login-section" class="w-full">
+          <input type="text" id="login-id" placeholder="아이디" class="w-full bg-gray-900 border border-gray-600 rounded-lg p-3 mb-4 text-white focus:outline-none focus:border-blue-500 transition">
+          <input type="password" id="login-pw" placeholder="비밀번호" class="w-full bg-gray-900 border border-gray-600 rounded-lg p-3 mb-6 text-white focus:outline-none focus:border-blue-500 transition" onkeypress="if(event.key==='Enter') login()">
+          <button onclick="login()" class="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-3 rounded-lg shadow-lg transition transform active:scale-95">로그인</button>
+        </div>
+        <div id="signup-section" class="w-full hidden">
+          <input type="text" id="signup-id" placeholder="생성할 아이디" class="w-full bg-gray-900 border border-gray-600 rounded-lg p-3 mb-4 text-white focus:outline-none focus:border-blue-500 transition">
+          <input type="password" id="signup-pw" placeholder="사용할 비밀번호" class="w-full bg-gray-900 border border-gray-600 rounded-lg p-3 mb-6 text-white focus:outline-none focus:border-blue-500 transition" onkeypress="if(event.key==='Enter') signup()">
+          <button onclick="signup()" class="w-full bg-gray-700 hover:bg-gray-600 text-white font-bold py-3 rounded-lg shadow-lg transition transform active:scale-95">회원가입 완료</button>
+        </div>
+        <p id="auth-msg" class="text-red-400 text-sm mt-4 text-center h-4"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 🎮 메인 앱 컨테이너 -->
+  <div id="app-container" class="flex-1 flex flex-col hidden">
+    <!-- 헤더 메뉴 -->
+    <header class="bg-gray-800 border-b border-gray-700 p-4 sticky top-0 z-40 shadow-md">
+      <div class="max-w-7xl mx-auto flex flex-col gap-3">
+        <div class="flex justify-between items-center">
+          <div class="flex items-center gap-4">
+            <h1 class="text-2xl font-bold text-yellow-400 cursor-pointer whitespace-nowrap" onclick="switchTab('store')">포켓몬 TCG</h1>
+            <div id="header-user-info" class="flex bg-gray-900 p-2 rounded-lg border border-gray-600 flex-col min-w-[150px] shadow-inner relative group">
+              <div class="flex justify-between text-xs font-bold mb-1"><span id="level-display" class="text-blue-400">Lv.1</span><span id="exp-text" class="text-gray-400">0 / 500</span></div>
+              <div class="w-full bg-gray-700 rounded-full h-1.5"><div id="exp-bar" class="bg-blue-500 h-1.5 rounded-full level-bar" style="width: 0%"></div></div>
+              <span id="header-title" class="absolute -top-3 -right-2 bg-yellow-600 text-white text-[10px] px-2 py-0.5 rounded-full border border-yellow-400 shadow hidden">칭호</span>
+            </div>
+          </div>
+          <div class="flex gap-3 items-center">
+            <button onclick="toggleSound()" id="btn-sound" class="bg-gray-700 p-2 rounded-full w-10 h-10 flex items-center justify-center">🔊</button>
+            <div class="bg-gray-900 px-3 py-2 rounded-full border border-gray-600 flex gap-3 items-center">
+              <div class="flex items-center gap-1"><span id="currency-display" class="font-bold text-green-400">0 🪙</span></div>
+              <div class="border-l border-gray-600 h-4"></div>
+              <div class="flex items-center gap-1"><span id="ticket-display" class="font-bold text-pink-400">0 🎫</span></div>
+            </div>
+            <button onclick="logout()" class="px-3 py-2 text-sm rounded-lg bg-red-600 hover:bg-red-500 text-white font-bold transition hidden sm:block">로그아웃</button>
+          </div>
+        </div>
+        <!-- 가로 스크롤 탭 메뉴 -->
+        <div class="flex gap-2 overflow-x-auto w-full hide-scrollbar py-1 pb-2">
+          <button onclick="switchTab('store')" id="btn-tab-store" class="whitespace-nowrap px-4 py-2 text-sm rounded-lg bg-gray-700 text-gray-300 font-bold transition">🛒 상점/합성</button>
+          <button onclick="switchTab('pokedex')" id="btn-tab-pokedex" class="whitespace-nowrap px-4 py-2 text-sm rounded-lg bg-gray-700 text-gray-300 font-bold transition">📖 도감</button>
+          <button onclick="switchTab('battle')" id="btn-tab-battle" class="whitespace-nowrap px-4 py-2 text-sm rounded-lg bg-gray-700 text-gray-300 font-bold transition">⚔️ 미니배틀</button>
+          <button onclick="switchTab('quests')" id="btn-tab-quests" class="whitespace-nowrap px-4 py-2 text-sm rounded-lg bg-gray-700 text-gray-300 font-bold transition relative">📜 임무/업적<span id="quest-noti" class="absolute -top-1 -right-1 w-3 h-3 bg-red-500 rounded-full hidden animate-ping"></span></button>
+          <button onclick="switchTab('social')" id="btn-tab-social" class="whitespace-nowrap px-4 py-2 text-sm rounded-lg bg-gray-700 text-gray-300 font-bold transition relative">🌐 소셜/경매장<span id="social-noti" class="absolute -top-1 -right-1 w-3 h-3 bg-red-500 rounded-full hidden animate-ping"></span></button>
+          <button onclick="switchTab('ranking')" id="btn-tab-ranking" class="whitespace-nowrap px-4 py-2 text-sm rounded-lg bg-gray-700 text-gray-300 font-bold transition">🏆 랭킹</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 w-full max-w-7xl mx-auto p-4 md:p-6 relative">
+      <div id="loading-screen" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-gray-900/95 backdrop-blur-sm hidden">
+        <div class="w-16 h-16 border-4 border-blue-500 border-t-transparent rounded-full animate-spin mb-6"></div>
+        <p class="text-lg text-gray-200 font-medium text-center">데이터를 불러오는 중...</p>
+      </div>
+
+      <!-- 1. 상점 & 합성 -->
+      <section id="view-store" class="flex-col hidden w-full">
+        <div class="flex justify-center gap-2 mb-6">
+          <button onclick="renderStoreSub('pack')" id="sub-store-pack" class="px-4 py-2 rounded-lg font-bold bg-blue-600 text-white transition">팩 개봉</button>
+          <button onclick="renderStoreSub('daily')" id="sub-store-daily" class="px-4 py-2 rounded-lg font-bold bg-gray-700 text-gray-300 transition">⭐ 일일 특가</button>
+          <button onclick="renderStoreSub('craft')" id="sub-store-craft" class="px-4 py-2 rounded-lg font-bold bg-gray-700 text-gray-300 transition">♻️ 카드 합성</button>
+        </div>
+
+        <div id="store-content-pack" class="flex-col items-center w-full">
+          <div class="text-center mb-6 w-full flex flex-col items-center">
+            <h2 class="text-3xl font-bold mb-2">카드 상점</h2>
+            <div class="bg-purple-900/50 border border-purple-500 px-4 py-1 rounded-full text-purple-300 font-bold text-sm shadow-[0_0_10px_rgba(168,85,247,0.4)] mb-4">💫 천장 시스템: <span id="pity-display" class="text-white">0 / 50</span></div>
+            <input type="text" id="search-store" placeholder="🔍 확장팩 이름 검색" class="w-full max-w-md bg-gray-800 border border-gray-600 rounded-lg p-3 outline-none" onkeyup="renderStorePacks()">
+          </div>
+          <div id="store-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 w-full"></div>
+        </div>
+
+        <div id="store-content-daily" class="flex-col items-center w-full hidden">
+          <div class="text-center mb-6"><h2 class="text-3xl font-bold text-yellow-400">오늘의 특가 로테이션</h2><p class="text-gray-400 text-sm mt-2">매일 자정 새로운 카드가 입고됩니다. 단품으로 확정 구매하세요!</p></div>
+          <div id="daily-shop-grid" class="flex flex-wrap justify-center gap-6"></div>
+        </div>
+
+        <div id="store-content-craft" class="flex-col items-center w-full hidden max-w-3xl mx-auto">
+          <div class="text-center mb-6"><h2 class="text-3xl font-bold text-green-400">카드 연성소</h2><p class="text-gray-400 text-sm mt-2">안 쓰는 흔한(Normal/Uncommon) 카드 10장을 모아 상위 등급 카드로 교환하세요!</p></div>
+          <div class="bg-gray-800 p-6 rounded-xl border border-gray-600 shadow-lg text-center">
+            <div class="grid grid-cols-5 gap-2 mb-6 min-h-[100px] bg-gray-900 p-4 rounded-lg border border-gray-700" id="craft-slots"></div>
+            <div class="flex justify-between items-center mb-4"><span class="text-gray-400 text-sm">등록된 재료: <span id="craft-count" class="font-bold text-white">0</span> / 10</span><button onclick="autoFillCraft()" class="text-sm bg-gray-700 px-3 py-1 rounded hover:bg-gray-600 transition">자동 채우기</button></div>
+            <button id="btn-craft" onclick="executeCraft()" class="w-full bg-gray-600 text-gray-400 font-bold py-3 rounded-lg shadow-lg cursor-not-allowed transition" disabled>연성 시작 (재료 부족)</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. 팩 개봉 화면 -->
+      <section id="view-opening" class="flex-col items-center hidden w-full">
+        <div class="w-full flex justify-between items-center mb-4">
+          <button onclick="switchTab('store')" class="text-gray-400 hover:text-white font-bold transition">← 돌아가기</button>
+          <div class="flex gap-2">
+            <button id="btn-skip" onclick="skipAnimation()" class="bg-gray-700 hover:bg-gray-600 text-white font-bold py-2 px-6 rounded-lg shadow-lg transition">⏩ 스킵</button>
+            <button id="btn-flip-all" onclick="flipAllCards()" class="hidden bg-yellow-500 hover:bg-yellow-400 text-black font-bold py-2 px-6 rounded-lg shadow-lg transition">모두 뒤집기 ✧</button>
+          </div>
+        </div>
+        <div id="pack-opening-area" class="relative w-full h-[500px] flex justify-center items-center">
+          <div id="pack-container" class="relative w-64 h-[400px] cursor-pointer hover:scale-105 transition-transform" onclick="tearPack()">
+            <div class="pack-part pack-top absolute w-full h-full z-30 border-4 border-gray-600 rounded-t-xl flex flex-col items-center pb-4 shadow-2xl overflow-hidden"><div class="absolute inset-0 bg-[url('https://tcg.pokemon.com/assets/img/global/tcg-card-back-2x.jpg')] bg-cover bg-center opacity-40 mix-blend-overlay"></div><div class="w-full h-8 bg-blue-600 absolute top-0 flex items-center justify-center border-b-2 border-blue-400 z-20"><span id="pack-label" class="text-xs text-white font-bold tracking-widest">팩</span></div><div class="relative z-20 w-4/5 h-40 flex items-center justify-center mt-12"><img id="opening-pack-logo" src="" class="max-w-full max-h-full object-contain drop-shadow-2xl" /></div></div>
+            <div class="pack-part pack-bottom absolute w-full h-full z-20 border-4 border-t-0 border-gray-600 rounded-b-xl shadow-2xl overflow-hidden"><div class="absolute inset-0 bg-[url('https://tcg.pokemon.com/assets/img/global/tcg-card-back-2x.jpg')] bg-cover bg-center opacity-40 mix-blend-overlay"></div></div>
+            <div id="hidden-cards" class="absolute inset-0 z-10 flex justify-center items-center opacity-0 pointer-events-none"></div>
+          </div>
+        </div>
+        <div id="pack-results" class="flex flex-wrap justify-center gap-6 mt-8 hidden min-h-[350px] pb-20 w-full perspective-container"></div>
+      </section>
+
+      <!-- 3. 도감 화면 -->
+      <section id="view-pokedex" class="flex-col hidden w-full">
+        <div class="mb-6 border-b border-gray-700 pb-4">
+          <div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-4 mb-4">
+            <div class="w-full md:w-1/2">
+              <h2 class="text-3xl font-bold mb-2">포켓몬 전국도감</h2>
+              <div class="w-full bg-gray-800 rounded-full h-4 mt-2 border border-gray-600 relative overflow-hidden">
+                <div id="dex-progress-bar" class="bg-gradient-to-r from-green-500 to-emerald-400 h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+                <span id="dex-progress-text" class="absolute inset-0 flex justify-center items-center text-[10px] font-bold text-white shadow-sm">0 / 0 (0%)</span>
+              </div>
+            </div>
+            <button onclick="sellDuplicates()" class="bg-red-600 hover:bg-red-500 text-white font-bold py-2 px-4 rounded-lg shadow transition whitespace-nowrap">중복 일괄 판매 💰</button>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-3 bg-gray-800 p-3 rounded-lg border border-gray-600">
+            <input type="text" id="search-pokedex" placeholder="번호 검색" class="bg-gray-900 border border-gray-600 rounded-lg p-2.5 w-full outline-none" onkeyup="renderPokedex()">
+            <select id="filter-pokedex" onchange="renderPokedex()" class="bg-gray-900 border border-gray-600 rounded-lg p-2.5 w-full sm:w-auto outline-none"><option value="all">모든 카드</option><option value="owned">보유한 카드만</option><option value="unowned">미보유 카드만</option></select>
+            <select id="gen-select" onchange="renderPokedex()" class="bg-gray-900 border border-gray-600 rounded-lg p-2.5 w-full sm:w-auto outline-none"><option value="0">1세대 (1~151)</option><option value="1">2세대 (152~251)</option><option value="2">3세대 (252~386)</option><option value="3">4세대 (387~493)</option><option value="4">5세대 (494~649)</option><option value="5">6세대 (650~721)</option><option value="6">7세대 (722~809)</option><option value="7">8세대 (810~905)</option><option value="8">9세대 (906~1025)</option></select>
+          </div>
+        </div>
+        <div id="pokedex-grid" class="grid grid-cols-4 md:grid-cols-8 lg:grid-cols-10 gap-3 md:gap-4"></div>
+      </section>
+
+      <!-- 4. 배틀 미니게임 -->
+      <section id="view-battle" class="flex-col hidden max-w-4xl mx-auto w-full">
+        <div class="text-center mb-8"><h2 class="text-3xl font-bold mb-2 text-red-500">⚔️ 트레이너 배틀</h2><p class="text-gray-400">내 덱을 편성하여 NPC 트레이너와 승부를 겨루세요! (CP 자동전투)</p></div>
+        <div class="bg-gray-800 rounded-xl p-6 border border-gray-600 shadow-lg mb-6">
+          <div class="flex justify-between items-center mb-4">
+            <h3 class="font-bold text-lg text-blue-400 flex items-center gap-2">내 배틀 덱 (6장) <span id="deck-power" class="text-sm font-normal text-yellow-400 bg-gray-900 px-2 py-0.5 rounded border border-yellow-700/50">예상 전투력: 0</span></h3>
+            <button onclick="clearDeck()" class="bg-gray-700 hover:bg-gray-600 px-3 py-1 rounded text-sm transition">전체 해제</button>
+          </div>
+          <p class="text-gray-400 text-sm mb-4">슬롯을 클릭하여 카드를 배치하세요.</p>
+          <div class="grid grid-cols-3 sm:grid-cols-6 gap-3" id="battle-deck-display"></div>
+        </div>
+        <div class="flex justify-center mb-8"><button id="btn-start-battle" onclick="startBattle()" class="bg-gradient-to-r from-red-600 to-orange-600 hover:from-red-500 font-bold text-xl py-4 px-12 rounded-full shadow-[0_0_20px_rgba(239,68,68,0.5)] transform transition active:scale-95 disabled:opacity-50">배틀 시작! (남은 횟수: <span id="battle-count-txt">3</span>)</button></div>
+        <div class="bg-gray-900 border border-gray-700 rounded-xl p-4 min-h-[250px] shadow-inner relative overflow-hidden">
+          <div class="text-center border-b border-gray-700 pb-2 mb-2 font-bold text-gray-500">전투 중계 로그</div>
+          <div id="battle-log" class="battle-log flex flex-col gap-2 text-sm">준비 완료. 배틀을 시작해주세요!</div>
+        </div>
+      </section>
+
+      <!-- 5. 퀘스트 & 업적 -->
+      <section id="view-quests" class="flex-col hidden max-w-4xl mx-auto w-full">
+        <div class="flex justify-center gap-2 mb-6">
+          <button onclick="renderQuestSub('quests')" id="sub-quest-quests" class="px-4 py-2 rounded-lg font-bold bg-blue-600 text-white transition">반복 임무</button>
+          <button onclick="renderQuestSub('achieves')" id="sub-quest-achieves" class="px-4 py-2 rounded-lg font-bold bg-gray-700 text-gray-300 transition">🏆 도전 업적</button>
+        </div>
+        
+        <div id="quest-content-quests" class="flex-col w-full">
+          <div class="bg-gray-800 border border-gray-600 rounded-xl p-6 mb-8 flex justify-between items-center shadow-lg">
+            <div><h3 class="text-xl font-bold text-white mb-1">📅 24시간 일일 출석</h3></div>
+            <div class="flex flex-col items-end"><button id="btn-attendance" onclick="claimAttendance()" class="bg-green-600 font-bold py-2 px-6 rounded-lg shadow transition">1,000🪙 받기</button><span id="attendance-timer" class="text-sm text-yellow-400 mt-2 font-mono font-bold hidden"></span></div>
+          </div>
+          <div class="space-y-6">
+            <div><h3 class="text-lg font-bold text-blue-400 border-b border-gray-700 pb-2 mb-2 flex justify-between">일일 임무</h3><div id="quests-daily" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div></div>
+            <div><h3 class="text-lg font-bold text-purple-400 border-b border-gray-700 pb-2 mb-2 flex justify-between">주간 임무</h3><div id="quests-weekly" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div></div>
+            <div><h3 class="text-lg font-bold text-yellow-500 border-b border-gray-700 pb-2 mb-2 flex justify-between">월간 임무</h3><div id="quests-monthly" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div></div>
+          </div>
+        </div>
+
+        <div id="quest-content-achieves" class="flex-col w-full hidden">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="achievements-list"></div>
+        </div>
+      </section>
+
+      <!-- 6. 소셜, 바인더, 경매장 -->
+      <section id="view-social" class="flex-col hidden max-w-5xl mx-auto w-full">
+        <div class="flex justify-center gap-2 mb-6">
+          <button onclick="renderSocialSub('binder')" id="sub-social-binder" class="px-4 py-2 rounded-lg font-bold bg-blue-600 text-white transition">내 쇼케이스</button>
+          <button onclick="renderSocialSub('auction')" id="sub-social-auction" class="px-4 py-2 rounded-lg font-bold bg-gray-700 text-gray-300 transition">⚖️ 글로벌 경매장</button>
+          <button onclick="renderSocialSub('friends')" id="sub-social-friends" class="px-4 py-2 rounded-lg font-bold bg-gray-700 text-gray-300 transition">🤝 친구/1:1거래</button>
+        </div>
+
+        <div id="social-content-binder" class="flex-col items-center w-full">
+          <div class="bg-gray-800 rounded-xl p-6 border border-gray-600 shadow-lg w-full mb-6 text-center">
+            <h2 class="text-2xl font-bold mb-1" id="binder-username">내 바인더</h2>
+            <p class="text-gray-400 text-sm mb-6">슬롯을 클릭하여 전시할 카드를 선택하세요. (총 9장)</p>
+            <div class="grid grid-cols-3 gap-4 max-w-lg mx-auto" id="binder-grid"></div>
+          </div>
+        </div>
+
+        <div id="social-content-auction" class="flex-col w-full hidden">
+          <div class="flex justify-between items-end mb-4 border-b border-gray-700 pb-2">
+            <h3 class="text-2xl font-bold text-yellow-400">실시간 글로벌 경매장</h3>
+            <button onclick="openAuctionRegisterModal()" class="bg-blue-600 hover:bg-blue-500 font-bold py-2 px-4 rounded text-sm transition">내 카드 등록하기</button>
+          </div>
+          <div id="auction-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4"></div>
+        </div>
+
+        <div id="social-content-friends" class="flex-col w-full hidden">
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div class="lg:col-span-1 space-y-6">
+              <div class="bg-gray-800 rounded-xl p-5 border border-gray-600"><h3 class="font-bold text-lg mb-3">🔍 친구 추가</h3><div class="flex gap-2"><input type="text" id="add-friend-id" placeholder="유저 아이디" class="w-full bg-gray-900 border border-gray-600 rounded-lg p-2 text-sm outline-none focus:border-blue-500"><button onclick="sendFriendRequest()" class="bg-blue-600 hover:bg-blue-500 transition px-4 rounded-lg font-bold shadow">요청</button></div></div>
+              <div class="bg-gray-800 rounded-xl p-5 border border-gray-600 min-h-[150px]"><h3 class="font-bold text-lg mb-3 flex justify-between">요청 수신함 <span id="req-count" class="text-red-400 text-sm">0</span></h3><div id="friend-requests-list" class="flex flex-col gap-2"></div></div>
+            </div>
+            <div class="lg:col-span-2 bg-gray-800 rounded-xl p-5 border border-gray-600"><h3 class="font-bold text-lg text-green-400 mb-4 border-b border-gray-700 pb-2">내 친구 목록</h3><div id="friends-list" class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-h-[400px] overflow-y-auto pr-2"></div></div>
+          </div>
+          <div class="mt-8 bg-gray-800 rounded-xl p-5 border border-gray-600"><h3 class="font-bold text-lg mb-3 text-yellow-400">🤝 받은 거래 제안</h3><div id="trade-requests-list" class="flex flex-col gap-3"></div></div>
+        </div>
+      </section>
+
+      <!-- 7. 랭킹 화면 -->
+      <section id="view-ranking" class="flex-col hidden max-w-5xl mx-auto w-full">
+        <div class="text-center mb-8"><h2 class="text-3xl font-bold mb-2 text-yellow-500">🏆 명예의 전당</h2></div>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <div class="bg-gray-800 rounded-xl border border-gray-600 shadow-lg overflow-hidden"><div class="bg-blue-900 border-b border-blue-700 p-4 text-center"><h3 class="text-xl font-bold text-white">🔥 최고 레벨 랭킹</h3></div><div class="p-4 flex flex-col gap-2 max-h-[600px] overflow-y-auto" id="ranking-list-level"></div></div>
+          <div class="bg-gray-800 rounded-xl border border-gray-600 shadow-lg overflow-hidden"><div class="bg-green-900 border-b border-green-700 p-4 text-center"><h3 class="text-xl font-bold text-white">📚 카드 수집 랭킹</h3></div><div class="p-4 flex flex-col gap-2 max-h-[600px] overflow-y-auto" id="ranking-list-cards"></div></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- 전역 알림(토스트) 컨테이너 -->
+  <div id="toast-container" class="fixed top-20 right-4 z-[100] flex flex-col gap-3 pointer-events-none"></div>
+
+  <!-- 🌟 모달창들 (Z-index 및 정렬 기능 정리) -->
+  
+  <!-- 카드 선택 모달 (최상단 z-[90]) -->
+  <div id="deck-modal" class="fixed inset-0 z-[90] hidden bg-black/90 flex flex-col items-center justify-center p-4">
+    <div class="bg-gray-800 border border-gray-600 rounded-xl w-full max-w-4xl p-6 flex flex-col relative shadow-2xl">
+      <h2 class="text-2xl font-bold mb-4 text-yellow-400">내 인벤토리 선택</h2>
+      <div class="flex justify-between items-center mb-4">
+        <p class="text-gray-400 text-sm">카드를 클릭하여 선택하세요. <span class="text-blue-400">(희귀도 높은 순 자동 정렬됨)</span></p>
+        <button onclick="closeSelectorModal()" class="text-red-400 font-bold hover:text-red-300 transition text-lg px-2">닫기 ✖</button>
+      </div>
+      <div id="selector-grid" class="grid grid-cols-3 sm:grid-cols-5 md:grid-cols-7 gap-3 overflow-y-auto max-h-[60vh] p-4 bg-gray-900 rounded border border-gray-700"></div>
+    </div>
+  </div>
+  
+  <!-- 경매장 등록 모달 (z-[60] - 카드선택 모달보다 아래에 둠) -->
+  <div id="auction-reg-modal" class="fixed inset-0 z-[60] hidden bg-black/90 flex flex-col items-center justify-center p-4">
+    <div class="bg-gray-800 border border-gray-600 rounded-xl w-full max-w-sm p-6 flex flex-col relative text-center shadow-2xl">
+      <h2 class="text-xl font-bold mb-4 text-yellow-400">경매장 카드 등록</h2>
+      <div id="auction-sel-preview" class="h-40 w-full bg-gray-900 rounded border border-gray-700 mb-4 flex items-center justify-center cursor-pointer hover:bg-gray-700 transition" onclick="openSelectorForAuction()">
+        <span class="text-gray-500 text-sm font-bold bg-gray-800 px-4 py-2 rounded">클릭하여 중복 카드 선택</span>
+      </div>
+      <input type="number" id="auction-price" placeholder="판매 가격 (🪙)" class="w-full bg-gray-900 border border-gray-600 rounded-lg p-3 mb-4 text-white outline-none focus:border-blue-500 transition">
+      <div class="flex gap-2">
+        <button onclick="closeAuctionRegisterModal()" class="flex-1 bg-gray-600 py-3 rounded font-bold hover:bg-gray-500 transition">취소</button>
+        <button onclick="submitAuction()" class="flex-1 bg-blue-600 py-3 rounded font-bold hover:bg-blue-500 transition">등록하기</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="pokemon-modal" class="fixed inset-0 z-50 hidden bg-black/80 flex items-center justify-center p-4"><div class="bg-gray-800 border border-gray-600 rounded-xl w-full max-w-5xl max-h-[85vh] flex flex-col relative shadow-2xl"><button onclick="closePokemonModal()" class="absolute top-4 right-4 text-gray-400 hover:text-white text-4xl">&times;</button><div class="p-6 border-b border-gray-700 flex items-center gap-4"><img id="modal-sprite" src="" class="w-12 h-12 pixelated bg-gray-900 rounded-full border border-gray-600"><h2 class="text-2xl font-bold">No.<span id="modal-dex-num"></span> 수집된 카드</h2></div><div class="p-6 overflow-y-auto flex-1"><div id="modal-cards-grid" class="flex flex-wrap justify-center gap-6"></div></div></div></div>
+  
+  <div id="trade-modal" class="fixed inset-0 z-[70] hidden bg-black/90 flex flex-col items-center justify-center p-4">
+    <div class="bg-gray-800 border border-gray-600 rounded-xl w-full max-w-4xl p-6 flex flex-col relative shadow-2xl"><button onclick="closeTradeModal()" class="absolute top-4 right-4 text-gray-400 hover:text-white text-3xl">&times;</button><h2 class="text-2xl font-bold mb-6 text-center text-yellow-400" id="trade-target-name">거래 제안</h2><div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-6"><div class="bg-gray-900 rounded-lg p-4 border border-gray-700"><h3 class="text-green-400 font-bold mb-2 text-center">내가 줄 카드 (중복만 표시)</h3><div id="trade-my-cards" class="flex flex-wrap gap-2 justify-center max-h-60 overflow-y-auto p-2"></div></div><div class="bg-gray-900 rounded-lg p-4 border border-gray-700"><h3 class="text-blue-400 font-bold mb-2 text-center">내가 받을 카드 (상대 중복만 표시)</h3><div id="trade-their-cards" class="flex flex-wrap gap-2 justify-center max-h-60 overflow-y-auto p-2"></div></div></div><div class="flex justify-between items-center bg-gray-900 p-4 rounded-lg border border-gray-700"><div class="flex items-center gap-4"><span class="text-gray-400 text-sm">필요 수수료:</span><span id="trade-fee-display" class="text-xl font-bold text-red-400">0🪙</span></div><button id="btn-submit-trade" onclick="submitTradeRequest()" disabled class="bg-gray-600 text-gray-400 font-bold py-2 px-6 rounded-lg transition">제안 보내기</button></div></div>
+  </div>
+  
+  <div id="levelup-modal" class="fixed inset-0 z-[80] hidden bg-black/90 flex flex-col items-center justify-center p-4"><div class="bg-gray-800 border-2 border-yellow-500 rounded-2xl p-8 max-w-md w-full shadow-[0_0_50px_rgba(255,215,0,0.3)] flex flex-col items-center relative transform transition-all scale-90 opacity-0" id="levelup-content"><div class="text-6xl mb-4">🎉</div><h2 class="text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-yellow-300 to-yellow-600 mb-2">LEVEL UP!</h2><p class="text-xl text-white mb-6">레벨 <span id="lv-modal-num" class="font-bold text-blue-400 text-3xl"></span> 달성</p><div class="bg-gray-900 border border-gray-700 w-full rounded-xl p-4 flex flex-col items-center mb-6"><span class="text-gray-400 text-sm mb-1">레벨업 보상 획득!</span><span class="text-3xl font-bold text-green-400">+<span id="lv-modal-reward"></span> 🪙</span></div><button onclick="closeLevelModal()" class="w-full bg-yellow-600 hover:bg-yellow-500 text-white font-bold py-3 rounded-lg shadow transition">보상 받기</button></div></div>
+
+  <script src="./js/script.js" defer></script>
+</body>
+</html>

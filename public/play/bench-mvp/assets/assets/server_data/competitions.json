@@ -1,0 +1,23 @@
+{
+  "_note": "1차 가칭 대회(SPEC 5-6, engine-rules.md 2장). 이름은 이 파일에서만 바꾼다. key는 DB season_competitions.competition_key에 저장되므로 바꾸지 않는다. type: LEAGUE(순위), TOURNAMENT(라운드, 지면 탈락), PLAYOFF(LEAGUE 순위가 playoffTeams 안이면 진출, 라운드마다 minGames~maxGames경기).",
+  "stages": {
+    "SCHOOL": [
+      { "key": "kr_hs_league_1h",  "name": "고교 농구 리그 · 전반기", "type": "LEAGUE", "games": 14, "teams": 12 },
+      { "key": "kr_hs_league_2h",  "name": "고교 농구 리그 · 후반기", "type": "LEAGUE", "games": 14, "teams": 12 },
+      { "key": "kr_hs_national_1", "name": "전국 고교 농구대회",       "type": "TOURNAMENT", "rounds": ["32강", "16강", "8강", "4강", "결승"] },
+      { "key": "kr_hs_national_2", "name": "협회장기 고교 농구대회",   "type": "TOURNAMENT", "rounds": ["16강", "8강", "4강", "결승"] }
+    ],
+    "UNIVERSITY": [
+      { "key": "univ_league",      "name": "대학 농구 리그",   "type": "LEAGUE", "games": 20, "teams": 10 },
+      { "key": "univ_championship","name": "대학 농구 선수권", "type": "TOURNAMENT", "rounds": ["16강", "8강", "4강", "결승"] }
+    ],
+    "KBL": [
+      { "key": "kbl_regular",  "name": "KBL 정규리그",   "type": "LEAGUE", "games": 54, "teams": 10, "playoffTeams": 6 },
+      { "key": "kbl_playoffs", "name": "KBL 플레이오프", "type": "PLAYOFF", "rounds": ["6강 PO", "4강 PO", "챔피언결정전"], "minGames": 3, "maxGames": 5 }
+    ],
+    "NBA": [
+      { "key": "nba_regular",  "name": "NBA 정규시즌",   "type": "LEAGUE", "games": 82, "teams": 30, "playoffTeams": 16 },
+      { "key": "nba_playoffs", "name": "NBA 플레이오프", "type": "PLAYOFF", "rounds": ["1라운드", "2라운드", "컨퍼런스 결승", "파이널"], "minGames": 4, "maxGames": 7 }
+    ]
+  }
+}

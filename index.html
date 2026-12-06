@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JJH.EXE — 정지훈 포트폴리오</title>
+<meta name="description" content="불편함을 보면 만들어서 해결하고, 아이디어를 직접 구현하며, 밝게 소통하고 성실하게 성장하는 개발자 정지훈(JJH). 서울디지텍고등학교 2학년, 풀스택 개발자 지망.">
+<meta name="theme-color" content="#090a18">
+<meta property="og:type" content="website">
+<meta property="og:title" content="JJH.EXE — 정지훈 포트폴리오">
+<meta property="og:description" content="불편함을 보면 만들어서 해결하는 개발자 정지훈. 서울디지텍고등학교 2학년, 풀스택 개발자 지망.">
+<meta property="og:image" content="og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect width='16' height='16' fill='%23090a18'/%3E%3Cpath fill='%23c6f432' d='M2 4h2v2H2zM4 6h2v2H4zM2 8h2v2H2zM7 10h7v2H7z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Silkscreen:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');try{if(localStorage.getItem('jjh-theme')==='light'){document.documentElement.dataset.theme='light';document.querySelector('meta[name=theme-color]').content='#f1f4fb';}}catch(e){}</script>
+<script type="module" src="/src/main.js"></script>
+</head>
+<body>
+
+<div class="bg-field" aria-hidden="true"></div>
+<div class="sky" id="sky" aria-hidden="true"></div>
+<canvas id="field" aria-hidden="true"></canvas>
+<div class="crt" aria-hidden="true"></div>
+
+<!-- 부팅 화면 (세션당 한 번) -->
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader-tiles" id="ldTiles"></div>
+  <div class="loader-inner">
+    <div class="boot-lines" id="bootLines">
+      <p>&gt; booting <b>JJH.EXE</b> ...</p>
+      <p>&gt; loading ascii field ............ <b>ok</b></p>
+      <p>&gt; loading projects [5] ............ <b>ok</b></p>
+      <p>&gt; hello, world.</p>
+    </div>
+    <div class="boot-row"><p class="boot-logo">JJH<span>.EXE</span></p><p class="boot-pct" id="bootPct">000</p></div>
+    <div class="boot-bar"><i id="bootBar"></i></div>
+    <p class="boot-skip">아무 키나 누르면 건너뛰기</p>
+  </div>
+</div>
+
+<div class="progress" id="progress"></div>
+<header class="nav" id="nav">
+  <div class="container nav-inner">
+    <a class="logo" href="#home" data-cursor="HOME">&gt; JJH<span class="cursor-blink"></span></a>
+    <nav class="nav-links" id="navLinks" aria-label="주요 메뉴">
+      <a href="#brief">BRIEF</a><a href="#awards">AWARDS</a><a href="#projects">PROJECTS</a><a href="#about">ABOUT</a><a href="#contact">CONTACT</a>
+    </nav>
+    <div class="nav-right">
+      <span class="nav-meta">SCROLL <b id="pct">000</b>%</span>
+      <button class="nav-btn th-btn" type="button" data-theme-toggle data-cursor="THEME" aria-pressed="false"><b class="th-ic" aria-hidden="true">☀</b> <span class="th-tx hide-m">MORNING</span></button>
+      <button class="nav-btn" type="button" id="sndBtn" aria-pressed="false" data-cursor="SOUND">SND <b>OFF</b></button>
+      <button class="nav-btn" type="button" data-term data-cursor="SHELL">&gt;_ <span class="hide-m">TERMINAL</span></button>
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mmenu">MENU</button>
+    </div>
+  </div>
+</header>
+<nav class="mmenu" id="mmenu" aria-label="전체 메뉴" data-lenis-prevent>
+  <a href="#brief"><small>01</small>30초 요약 · 할 수 있는 것</a>
+  <a href="#awards"><small>02</small>수상 · 대회</a>
+  <a href="#projects"><small>03</small>프로젝트</a>
+  <a href="#play"><small>04</small>직접 눌러보기</a>
+  <a href="#about"><small>05</small>소개</a>
+  <a href="#process"><small>06</small>만드는 방식</a>
+  <a href="#logs"><small>07</small>문제 해결 기록</a>
+  <a href="#road"><small>08</small>지나온 길, 갈 길</a>
+  <a href="#contact"><small>09</small>연락</a>
+  <button class="m-term" type="button" data-term><small>&gt;_</small>터미널로 둘러보기</button>
+  <button class="m-term" type="button" data-resume><small>PDF</small>이력서로 저장하기</button>
+  <button class="m-term" type="button" data-theme-toggle><small class="th-ic">☀</small><span class="th-tx" data-long="1">아침 모드로 바꾸기</span></button>
+  <div class="m-links">
+    <a href="https://www.instagram.com/jjh_391/" target="_blank" rel="noopener noreferrer">INSTAGRAM ↗</a>
+    <a href="https://github.com/JJH391" target="_blank" rel="noopener noreferrer">GITHUB ↗</a>
+    <a href="mailto:jihoon091006.jeong@gmail.com">EMAIL ↗</a>
+  </div>
+</nav>
+
+<main>
+<!-- ======================= HERO ======================= -->
+<section class="hero" id="home" aria-labelledby="heroTitle">
+  <div class="container">
+    <div class="hero-copy">
+      <p class="eyebrow intro" style="--d:.2s">/ DEVELOPER PORTFOLIO <span class="bar"></span></p>
+      <h1 id="heroTitle">불편함을 보면<br>만들어서 해결하는<br>개발자, <span class="name">정지훈.</span></h1>
+      <p class="hero-lede intro">아이디어를 <b class="ul">직접 구현</b>하며, <b class="ul">밝게 소통</b>하고 <b class="ul">성실하게 성장</b>합니다.</p>
+      <p class="hero-rot intro" aria-label="직접 만들어 본 것: iOS 앱, 웹 게임, Spring Boot 서버, AI 포켓몬 도감, Flutter 앱"><span class="dim" aria-hidden="true">&gt; 직접 만들어 본 것 :</span> <span class="rot" data-words="iOS 앱|웹 게임|Spring Boot 서버|AI 포켓몬 도감|Flutter 앱" aria-hidden="true">iOS 앱</span></p>
+      <div class="hero-tags intro" style="--d:.8s"><span class="tag">서울디지텍고등학교 2학년</span><span class="tag purple">풀스택 개발자 지망</span></div>
+      <div class="quest intro" style="--d:.9s">
+        <p class="q-ask">무엇이 궁금하세요? <span>골라서 바로 가기</span></p>
+        <nav class="q-opts" aria-label="골라서 바로 가기">
+          <a class="q-opt" href="#brief" data-cursor="GO"><kbd>1</kbd><b>30초 요약</b><small>어떤 사람인지</small></a>
+          <a class="q-opt" href="#cando" data-cursor="GO"><kbd>2</kbd><b>할 수 있는 것</b><small>실력과 증거</small></a>
+          <a class="q-opt" href="#play" data-tab="1" data-cursor="PLAY"><kbd>3</kbd><b>직접 써 보기</b><small>실제 작품 4개</small></a>
+          <a class="q-opt" href="#contact" data-cursor="GO"><kbd>4</kbd><b>연락하기</b><small>이메일 · GitHub</small></a>
+        </nav>
+      </div>
+    </div>
+  </div>
+  <p class="hero-key intro" style="--d:1s"><kbd>`</kbd> 키를 누르면 터미널로도 둘러볼 수 있어요</p>
+  <div class="scroll-hint" aria-hidden="true">SCROLL<i></i></div>
+</section>
+
+<!-- ======================= 30초 요약 + 할 수 있는 것 (처음 온 사람을 위한 허브) ======================= -->
+<section class="section brief" id="brief" aria-labelledby="brief-h">
+  <div class="container">
+    <header class="sec-head wide reveal">
+      <p class="sec-label">/ 30 SEC BRIEF</p>
+      <h2 id="brief-h"><span class="mask"><span>30초 만에 보는 <em>정지훈</em></span></span></h2>
+      <p class="sec-desc">처음 오셨다면 여기만 봐도 됩니다. 아래 내용은 모두 <b>실제 작품과 기록</b>으로 이어져요.</p>
+    </header>
+    <div class="brief-grid">
+      <article class="sheet-card win reveal" data-tilt-on>
+        <div class="win-bar"><span class="dots lit"><i></i><i></i><i></i></span><span class="win-title">PLAYER_JJH.SAV</span><span class="win-num">LOAD ✓</span></div>
+        <dl class="sheet">
+          <div><dt>NAME</dt><dd><b>정지훈</b> (JJH)</dd></div>
+          <div><dt>CLASS</dt><dd>풀스택 개발자 지망 · 서울디지텍고등학교 2학년</dd></div>
+          <div><dt>QUEST</dt><dd><span class="mk">취업</span> — Java 공부 · 자격증 · 포트폴리오 준비 중</dd></div>
+          <div><dt>BEST</dt><dd><span class="mk">대상(1위) 서울시장상</span> — 전국 단위 AI 활용 우수사례 공모전</dd></div>
+          <div><dt>CERT</dt><dd>ITQ ✓ · 프로그래밍기능사 필기 ✓ · 실기 준비 중</dd></div>
+          <div><dt>WANT</dt><dd><span class="mk">인턴 · 현장실습 · 프로젝트 제안 환영</span></dd></div>
+          <div><dt>TRAIT</dt><dd>화목하다 · 말이 많다 · 예의 바르다 · 성실하다 <small>(주변에서 자주 듣는 말)</small></dd></div>
+        </dl>
+        <ul class="sheet-nums">
+          <li><b data-count="5" data-pad="2">00</b><span>프로젝트</span></li>
+          <li><b data-count="4" data-pad="2">00</b><span>여기서 바로 실행</span></li>
+          <li><b data-count="4" data-pad="2">00</b><span>문제 해결 기록</span></li>
+          <li><b data-count="1">0</b><span>위 · 전국 공모전</span></li>
+        </ul>
+      </article>
+
+      <div class="cando reveal" id="cando" style="--d:.1s">
+        <p class="cando-h"><span>SKILL TREE</span> 할 수 있는 것 <small>눌러서 증거 보기</small></p>
+        <ul class="skills">
+          <li class="sk open">
+            <button class="sk-head" type="button" aria-expanded="true" aria-controls="sk-a" data-cursor="OPEN"><span class="sk-n">A</span><span class="sk-t">불편함을 <em>앱</em>으로 해결</span><span class="sk-stack">Swift · Python · Flutter</span><i aria-hidden="true"></i></button>
+            <div class="sk-body" id="sk-a"><div>
+              <p>맥북에서 USB 동글을 꼈다 빼는 게 불편해서 <span class="mk">아이폰을 맥의 터치패드로 쓰는 앱</span>을 만들었습니다. Flutter로는 농구 커리어 게임 앱을 만들었어요.</p>
+              <p class="sk-proof"><a href="#play" data-tab="0">▶ 마우스 앱 예시</a><a href="#play" data-tab="4">▶ 농구 게임 실행</a><a href="#log-1">LOG_01 출력 버퍼링</a></p>
+            </div></div>
+          </li>
+          <li class="sk">
+            <button class="sk-head" type="button" aria-expanded="false" aria-controls="sk-b" data-cursor="OPEN"><span class="sk-n">B</span><span class="sk-t">움직이는 <em>웹 게임</em> · 화면</span><span class="sk-stack">HTML · CSS · JavaScript</span><i aria-hidden="true"></i></button>
+            <div class="sk-body" id="sk-b"><div>
+              <p>픽셀을 겹쳐 입체로 보이게 한 <span class="mk">3D 탐험 게임 Pixel Isle</span>(멀티플레이 · 펫 · 탈것 · 몬스터 포획)과, 팩 개봉 · 배틀이 있는 포켓몬 카드 게임을 만들었습니다.</p>
+              <p class="sk-proof"><a href="#play" data-tab="1">▶ Pixel Isle 실행</a><a href="#play" data-tab="2">▶ 카드 게임 실행</a><a href="#log-2">LOG_02 튜토리얼 버그</a></p>
+            </div></div>
+          </li>
+          <li class="sk">
+            <button class="sk-head" type="button" aria-expanded="false" aria-controls="sk-c" data-cursor="OPEN"><span class="sk-n">C</span><span class="sk-t"><em>서버</em>와 데이터베이스</span><span class="sk-stack">Java · Spring Boot · MySQL</span><i aria-hidden="true"></i></button>
+            <div class="sk-body" id="sk-c"><div>
+              <p>AI 포켓몬 도감을 <span class="mk">REST API → Controller · Service · Mapper(MyBatis) → MySQL</span> 구조로 만들었고, 농구 게임의 서버도 Spring Boot로 만들었습니다.</p>
+              <p class="sk-proof"><a href="#play" data-tab="3">▶ AI 도감 실행</a><a href="#case" data-case>케이스 스터디 · 구조 · 코드 · ERD</a><a href="#projects">PROJECT 04 · 05</a></p>
+            </div></div>
+          </li>
+          <li class="sk">
+            <button class="sk-head" type="button" aria-expanded="false" aria-controls="sk-d" data-cursor="OPEN"><span class="sk-n">D</span><span class="sk-t"><em>AI</em>를 제대로 쓰기</span><span class="sk-stack">바이브 코딩 · RAG</span><i aria-hidden="true"></i></button>
+            <div class="sk-body" id="sk-d"><div>
+              <p>AI를 잘 활용한 사례로 <span class="mk">전국 공모전 대상(1위)</span>을 받았습니다. 도감에서는 정확해야 하는 값(수치 · 순위)은 DB와 SQL이 정하고, AI는 설명만 맡기도록 나눴어요.</p>
+              <p class="sk-proof"><a href="#awards">수상 보기</a><a href="#log-3">LOG_03 AI가 숫자를 지어낼 때</a></p>
+            </div></div>
+          </li>
+          <li class="sk">
+            <button class="sk-head" type="button" aria-expanded="false" aria-controls="sk-e" data-cursor="OPEN"><span class="sk-n">E</span><span class="sk-t">직접 써 보고 <em>끝까지</em> 고치기</span><span class="sk-stack">플레이 테스트 · 피드백</span><i aria-hidden="true"></i></button>
+            <div class="sk-body" id="sk-e"><div>
+              <p>직접 플레이 테스트를 하며 버그를 찾고, 서버가 있어야 돌아가던 작품은 <span class="mk">서버 없이 브라우저에서 돌아가게</span> 옮겨 이 페이지에서 바로 써 볼 수 있게 했습니다.</p>
+              <p class="sk-proof"><a href="#log-4">LOG_04 서버 없이 돌리기</a><a href="#process">만드는 방식</a></p>
+            </div></div>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <nav class="brief-next reveal" aria-label="다음으로 볼 곳">
+      <span class="bn-k">NEXT ›</span>
+      <a href="#awards" data-cursor="GO">수상 · 대회</a>
+      <a href="#projects" data-cursor="GO">프로젝트 5개</a>
+      <a href="#play" data-tab="1" data-cursor="PLAY">바로 플레이</a>
+      <button type="button" data-resume data-cursor="PDF">이력서 PDF</button>
+    </nav>
+  </div>
+</section>
+
+<!-- 마키: 키워드가 끝없이 흐름 (스크롤 속도 · 방향에 반응) -->
+<div class="marquee mq-a" aria-hidden="true"><div class="mq-track"><span class="mq-set">불편함 → 해결 <i>■</i> 아이디어 → 직접 구현 <i>■</i> 밝게 소통 <i>■</i> 성실하게 성장 <i>■</i> FULL STACK <i>■</i> AI 바이브 코딩 <i>■</i> </span></div></div>
+<div class="marquee mq-b" aria-hidden="true"><div class="mq-track"><span class="mq-set">JAVA <i>◆</i> ITQ ✓ <i>◆</i> 프로그래밍기능사 필기 합격 <i>◆</i> 1위 서울시장상 <i>◆</i> 픽셀 3D 게임 개발 중 <i>◆</i> 서울디지텍고 2학년 <i>◆</i> </span></div></div>
+
+<!-- ======================= AWARDS (대표 성과를 맨 앞에) ======================= -->
+<section class="section" id="awards" aria-labelledby="awards-h">
+  <div class="container">
+    <header class="sec-head wide reveal">
+      <p class="sec-label">/ AWARDS</p>
+      <h2 id="awards-h"><span class="mask"><span>수상 · 대회</span></span></h2>
+      <p class="sec-desc">도전하고, 배우며, 성장해 온 기록입니다.</p>
+    </header>
+    <article class="aw-feature holo reveal" data-tilt-on>
+      <div class="win-bar"><span class="dots lit"><i></i><i></i><i></i></span><span class="win-title">AWARD_01.TXT</span><span class="win-num">BEST</span></div>
+      <div class="awf-body">
+        <pre class="awf-art" aria-hidden="true">   ___________
+  '._==_==_=_.'
+  .-\:      /-.
+ | (|:.     |) |
+  '-|:.     |-'
+    \::.    /
+     '::. .'
+       ) (
+     _.' '._
+    '-------'</pre>
+        <div class="awf-txt">
+          <p class="awf-rank"><b>대상 · 1위</b> 서울시장상</p>
+          <h3>전국 단위 AI 활용 우수사례 공모전</h3>
+          <p class="awf-work">출품작 <b>FORTRESS (방과 후 탈출)</b></p>
+          <p class="awf-desc">AI를 잘 활용한 사례로 인정받아 받은 상입니다.</p>
+        </div>
+      </div>
+    </article>
+    <ol class="aw-list reveal" style="--d:.1s">
+      <li class="aw-row violet"><span class="idx">02</span><pre class="ico" aria-hidden="true"> ###
+#o#o#
+#####
+ # # </pre><h3>하나 ‘원픽’컵 AI 게임창작대회</h3><span class="result">본선 진출 (개발 중)</span></li>
+      <li class="aw-row"><span class="idx">03</span><pre class="ico" aria-hidden="true">  #
+#####
+ ###
+## ##</pre><h3>교내 해커톤(1·2학년), 창의 아이디어 경진대회 등</h3><span class="result">참가</span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ======================= PROJECTS ======================= -->
+<section class="hs" id="projects" aria-labelledby="projects-h">
+  <div class="hs-pin">
+    <div class="container hs-head">
+      <header class="sec-head reveal">
+        <p class="sec-label">/ PROJECTS</p>
+        <h2 id="projects-h"><span class="mask"><span>프로젝트</span></span></h2>
+        <p class="sec-desc">직접 기획하고 AI와 함께 만들었습니다. 스크린샷을 누르면 크게 볼 수 있어요.</p>
+      </header>
+      <div class="role reveal" style="--d:.1s"><span class="role-label">MY ROLE</span><span class="tag small">아이디어 기획</span><span class="tag small purple">수정할 점 찾기</span><span class="tag small">피드백</span></div>
+    </div>
+    <div class="hs-track" id="hsTrack">
+      <article class="proj" data-cursor="SCROLL">
+        <div class="win-bar"><span class="dots lit"><i></i><i></i><i></i></span><span class="win-title">POCKIPAD.APP</span><span class="win-num">01</span></div>
+        <div class="proj-body">
+          <figure class="gal" data-gal><button class="gal-main" type="button" data-cursor="ZOOM" aria-label="스크린샷 크게 보기"><img src="img/pocki-1.webp" alt="연결된 메인 화면" loading="lazy" decoding="async"></button><figcaption class="gal-cap">연결된 메인 화면</figcaption><div class="gal-thumbs"><button type="button" class="on" data-src="img/pocki-1.webp" aria-label="연결된 메인 화면"><img src="img/pocki-1.webp" alt="" loading="lazy" decoding="async"></button><button type="button" data-src="img/pocki-2.webp" aria-label="버튼 위치·크기 편집 모드"><img src="img/pocki-2.webp" alt="" loading="lazy" decoding="async"></button><button type="button" data-src="img/pocki-3.webp" aria-label="프리셋"><img src="img/pocki-3.webp" alt="" loading="lazy" decoding="async"></button><button type="button" data-src="img/pocki-4.webp" aria-label="버튼 꾸미기"><img src="img/pocki-4.webp" alt="" loading="lazy" decoding="async"></button><button type="button" data-src="img/pocki-5.webp" aria-label="맥 찾기 · 연결 화면"><img src="img/pocki-5.webp" alt="" loading="lazy" decoding="async"></button></div></figure>
+          <div class="proj-info">
+            <p class="p-num">PROJECT 01 · iOS APP</p>
+            <h3>Pockipad — 핸드폰 마우스 앱</h3>
+            <p class="p-origin">개인 프로젝트</p>
+            <dl><div><dt>계기</dt><dd>맥북에서 USB 동글을 계속 꼈다 빼는 불편함 때문에 제작</dd></div><div><dt>만든 것</dt><dd>아이폰을 맥의 터치패드처럼 쓰는 앱. 같은 Wi-Fi의 맥을 자동으로 찾아 연결하고, 좌·우클릭·드래그·스크롤 버튼을 씁니다.</dd></div><div><dt>더한 것</dt><dd>버튼 위치·크기 편집, 프리셋 저장, 커서 감도, 버튼 색·모양, 배경 사진</dd></div></dl>
+            <div class="p-stack"><span class="tag small">Swift (iOS 앱)</span><span class="tag small purple">Python (맥 서버)</span><span class="tag small">WebSocket</span></div>
+            <div class="proj-foot"><a class="gh" href="https://github.com/JJH391/Pockipad" target="_blank" rel="noopener noreferrer" data-cursor="OPEN">GitHub ↗</a><a class="try" href="#play" data-tab="0" data-cursor="PLAY">PLAY ›</a></div>
+          </div>
+        </div>
+      </article>
+      <article class="proj" data-cursor="SCROLL">
+        <div class="win-bar"><span class="dots lit"><i></i><i></i><i></i></span><span class="win-title">PIXEL_ISLE.EXE</span><span class="win-num">02</span></div>
+        <div class="proj-body">
+          <figure class="gal" data-gal><button class="gal-main" type="button" data-cursor="ZOOM" aria-label="스크린샷 크게 보기"><img src="img/pixel-1.webp" alt="마을" loading="lazy" decoding="async"></button><figcaption class="gal-cap">마을</figcaption><div class="gal-thumbs"><button type="button" class="on" data-src="img/pixel-1.webp" aria-label="마을"><img src="img/pixel-1.webp" alt="" loading="lazy" decoding="async"></button><button type="button" data-src="img/pixel-2.webp" aria-label="타이틀 화면"><img src="img/pixel-2.webp" alt="" loading="lazy" decoding="async"></button><button type="button" data-src="img/pixel-3.webp" aria-label="사막 지역 전투"><img src="img/pixel-3.webp" alt="" loading="lazy" decoding="async"></button><button type="button" data-src="img/pixel-4.webp" aria-label="수정 협곡"><img src="img/pixel-4.webp" alt="" loading="lazy" decoding="async"></button><button type="button" data-src="img/pixel-5.webp" aria-label="낚시 · 농장"><img src="img/pixel-5.webp" alt="" loading="lazy" decoding="async"></button><button type="button" data-src="img/pixel-6.webp" aria-label="설원 · 레벨업"><img src="img/pixel-6.webp" alt="" loading="lazy" decoding="async"></button></div></figure>
+          <div class="proj-info">
+            <p class="p-num">PROJECT 02 · WEB GAME</p>
+            <h3>Pixel Isle — 픽셀 3D 게임 <span class="badge">개발 중</span></h3>
+            <p class="p-origin">개인 프로젝트</p>
+            <dl><div><dt>계기</dt><dd>유튜브에서 본, 픽셀을 겹쳐 입체로 보이게 하는 방식에 흥미를 느껴 시작</dd></div><div><dt>만든 것</dt><dd>마을과 여러 지역(사막 · 수정 협곡 · 설원 등)을 돌아다니는 탐험 게임. 멀티플레이, 펫, 탈것, 몬스터 포획, 낚시</dd></div><div><dt>고친 점</dt><dd>맵이 작고 재미가 부족했던 점을 콘텐츠를 더해 보완</dd></div></dl>
+            <div class="p-stack"><span class="tag small">HTML</span><span class="tag small purple">CSS</span><span class="tag small">JavaScript (Canvas)</span></div>
+            <div class="proj-foot"><a class="try" href="#play" data-tab="1" data-cursor="PLAY">PLAY ›</a></div>
+          </div>
+        </div>
+      </article>
+      <article class="proj" data-cursor="SCROLL">
+        <div class="win-bar"><span class="dots lit"><i></i><i></i><i></i></span><span class="win-title">POKEMON_TCG.EXE</span><span class="win-num">03</span></div>
+        <div class="proj-body">
+          <figure class="gal" data-gal><button class="gal-main" type="button" data-cursor="ZOOM" aria-label="스크린샷 크게 보기"><img src="img/tcg-1.webp" alt="레어 카드 등장 연출" loading="lazy" decoding="async"></button><figcaption class="gal-cap">레어 카드 등장 연출</figcaption><div class="gal-thumbs"><button type="button" class="on" data-src="img/tcg-1.webp" aria-label="레어 카드 등장 연출"><img src="img/tcg-1.webp" alt="" loading="lazy" decoding="async"></button><button type="button" data-src="img/tcg-2.webp" aria-label="팩 개봉 결과"><img src="img/tcg-2.webp" alt="" loading="lazy" decoding="async"></button><button type="button" data-src="img/tcg-3.webp" aria-label="배틀 덱"><img src="img/tcg-3.webp" alt="" loading="lazy" decoding="async"></button><button type="button" data-src="img/tcg-4.webp" aria-label="원더픽"><img src="img/tcg-4.webp" alt="" loading="lazy" decoding="async"></button></div></figure>
+          <div class="proj-info">
+            <p class="p-num">PROJECT 03 · WEB GAME</p>
+            <h3>포켓몬 카드 게임 시뮬레이터</h3>
+            <p class="p-origin">개인 프로젝트</p>
+            <dl><div><dt>만든 것</dt><dd>카드 팩 개봉(뜯기 · 뒤집기 · 레어 카드 연출), 카드 배틀, 원더픽</dd></div><div><dt>기능</dt><dd>카드 뽑기, 카드 사고팔기, 카드 배틀</dd></div></dl>
+            <div class="p-stack"><span class="tag small">HTML</span><span class="tag small purple">CSS</span><span class="tag small">JavaScript</span></div>
+            <div class="proj-foot"><a class="gh" href="https://github.com/JJH391/pokemon-tcg-simulator" target="_blank" rel="noopener noreferrer" data-cursor="OPEN">GitHub ↗</a><a class="try" href="#play" data-tab="2" data-cursor="PLAY">PLAY ›</a></div>
+          </div>
+        </div>
+      </article>
+      <article class="proj" data-cursor="SCROLL">
+        <div class="win-bar"><span class="dots lit"><i></i><i></i><i></i></span><span class="win-title">AI_POKEDEX.JAVA</span><span class="win-num">04</span></div>
+        <div class="proj-body">
+          <figure class="gal" data-gal><button class="gal-main" type="button" data-cursor="ZOOM" aria-label="스크린샷 크게 보기"><img src="img/dex-1.webp" alt="도감 목록" loading="lazy" decoding="async"></button><figcaption class="gal-cap">도감 목록</figcaption><div class="gal-thumbs"><button type="button" class="on" data-src="img/dex-1.webp" aria-label="도감 목록"><img src="img/dex-1.webp" alt="" loading="lazy" decoding="async"></button><button type="button" data-src="img/dex-2.webp" aria-label="상세 정보 · 능력치"><img src="img/dex-2.webp" alt="" loading="lazy" decoding="async"></button><button type="button" data-src="img/dex-3.webp" aria-label="AI 답변(RAG)"><img src="img/dex-3.webp" alt="" loading="lazy" decoding="async"></button><button type="button" data-src="img/dex-4.webp" aria-label="많이 물어본 질문 TOP 10"><img src="img/dex-4.webp" alt="" loading="lazy" decoding="async"></button></div></figure>
+          <div class="proj-info">
+            <p class="p-num">PROJECT 04 · WEB SERVICE</p>
+            <h3>AI 포켓몬 도감</h3>
+            <p class="p-origin">학교 Spring 수업 · 수업 완성본을 주제를 바꿔 확장</p>
+            <dl><div><dt>만든 것</dt><dd>포켓몬 1025종 검색 · 필터 · 정렬, 익명 댓글과 좋아요 · 싫어요, AI에게 질문하기(많이 물어본 질문 TOP 10)</dd></div><div><dt>원칙</dt><dd>정확해야 하는 값(수치 · 순위)은 DB와 코드가 정하고, AI는 설명만 맡깁니다.</dd></div><div><dt>구조</dt><dd>REST API → Controller · Service · Mapper(MyBatis) → MySQL, 로컬 AI(Ollama)로 RAG</dd></div></dl>
+            <div class="p-stack"><span class="tag small">Java</span><span class="tag small purple">Spring Boot</span><span class="tag small">MyBatis</span><span class="tag small purple">MySQL</span><span class="tag small">Ollama · RAG</span></div>
+            <div class="proj-foot"><a class="gh" href="https://github.com/JJH391/spring-ai-pokedex" target="_blank" rel="noopener noreferrer" data-cursor="OPEN">GitHub ↗</a><a class="try cs-btn" href="#case" data-case data-cursor="READ">CASE STUDY ›</a><a class="try" href="#play" data-tab="3" data-cursor="PLAY">PLAY ›</a></div>
+          </div>
+        </div>
+      </article>
+      <article class="proj" data-cursor="SCROLL">
+        <div class="win-bar"><span class="dots lit"><i></i><i></i><i></i></span><span class="win-title">BENCH_TO_MVP.APK</span><span class="win-num">05</span></div>
+        <div class="proj-body">
+          <figure class="gal" data-gal><button class="gal-main" type="button" data-cursor="ZOOM" aria-label="스크린샷 크게 보기"><img src="img/bench-1.webp" alt="시작 화면" loading="lazy" decoding="async"></button><figcaption class="gal-cap">시작 화면</figcaption><div class="gal-thumbs"><button type="button" class="on" data-src="img/bench-1.webp" aria-label="시작 화면"><img src="img/bench-1.webp" alt="" loading="lazy" decoding="async"></button><button type="button" data-src="img/bench-2.webp" aria-label="홈"><img src="img/bench-2.webp" alt="" loading="lazy" decoding="async"></button><button type="button" data-src="img/bench-3.webp" aria-label="선수 만들기"><img src="img/bench-3.webp" alt="" loading="lazy" decoding="async"></button><button type="button" data-src="img/bench-4.webp" aria-label="계약 제안"><img src="img/bench-4.webp" alt="" loading="lazy" decoding="async"></button><button type="button" data-src="img/bench-5.webp" aria-label="커리어 카드"><img src="img/bench-5.webp" alt="" loading="lazy" decoding="async"></button><button type="button" data-src="img/bench-6.webp" aria-label="랭킹"><img src="img/bench-6.webp" alt="" loading="lazy" decoding="async"></button></div></figure>
+          <div class="proj-info">
+            <p class="p-num">PROJECT 05 · MOBILE GAME</p>
+            <h3>벤치에서 NBA MVP까지 — 농구 커리어 게임</h3>
+            <p class="p-origin">숙련기술진흥원 앱 개발 과정</p>
+            <dl><div><dt>만든 것</dt><dd>고1 벤치 끝자리 선수를 키워 데뷔 · 국가대표 · MVP · 은퇴까지 이어 가는 농구 커리어 게임</dd></div><div><dt>기능</dt><dd>선수 만들기, 시즌 진행 · 진로 선택, 프로 계약 서명, 대표팀, 상점, 랭킹</dd></div><div><dt>참고</dt><dd>축구 게임 ‘벤치에서 발롱까지’를 농구로 옮긴 학습용 작품</dd></div></dl>
+            <div class="p-stack"><span class="tag small">Dart · Flutter (앱)</span><span class="tag small purple">Java · Spring Boot (서버)</span><span class="tag small">H2 DB</span></div>
+            <div class="proj-foot"><a class="try" href="#play" data-tab="4" data-cursor="PLAY">PLAY ›</a></div>
+          </div>
+        </div>
+      </article>
+      <div class="proj-end">
+        <p>5개 중 4개는 실제 작품을<br>이 페이지에서 바로 써 볼 수 있어요.</p>
+        <a class="btn" href="#play" data-tab="1" data-cursor="PLAY">바로 플레이 ›</a>
+        <a class="btn ghost" href="https://github.com/JJH391" target="_blank" rel="noopener noreferrer" data-cursor="OPEN">GitHub ↗</a>
+      </div>
+    </div>
+    <div class="container hs-meta" aria-hidden="true"><span><b id="hsIdx">01</b> / 05</span><span class="hs-bar"><i id="hsBar"></i></span><span>SCROLL ›</span></div>
+  </div>
+</section>
+
+<!-- ======================= PLAY ======================= -->
+<section class="section" id="play" aria-labelledby="play-h">
+  <div class="container">
+    <header class="sec-head wide reveal">
+      <p class="sec-label">/ PLAY</p>
+      <h2 id="play-h"><span class="mask"><span>직접 <em>눌러보기</em></span></span></h2>
+      <p class="sec-desc">Pixel Isle, 포켓몬 카드 게임, AI 포켓몬 도감, 농구 커리어 게임은 <b>실제 작품</b>을 여기서 바로 써 볼 수 있어요. 핸드폰 마우스는 iOS 앱이라 동작 방식을 예시로 보여 드려요.</p>
+    </header>
+    <div class="win reveal" style="--d:.1s">
+      <div class="win-bar"><span class="dots lit"><i></i><i></i><i></i></span><span class="win-title">PLAY.EXE</span></div>
+      <div class="tabs" role="tablist" aria-label="작업 체험">
+        <button role="tab" id="tab-pm" aria-controls="panel-pm" aria-selected="true">01 MOUSE</button>
+        <button role="tab" id="tab-vx" aria-controls="panel-vx" aria-selected="false" tabindex="-1">02 PIXEL ISLE <b class="real">▶ REAL</b></button>
+        <button role="tab" id="tab-cd" aria-controls="panel-cd" aria-selected="false" tabindex="-1">03 POKéMON TCG <b class="real">▶ REAL</b></button>
+        <button role="tab" id="tab-dx" aria-controls="panel-dx" aria-selected="false" tabindex="-1">04 AI 도감 <b class="real">▶ REAL</b></button>
+        <button role="tab" id="tab-bm" aria-controls="panel-bm" aria-selected="false" tabindex="-1">05 BENCH→MVP <b class="real">▶ REAL</b></button>
+      </div>
+
+      <div class="tabpanel" role="tabpanel" id="panel-pm" aria-labelledby="tab-pm">
+        <div class="demo-grid">
+          <div class="demo-txt">
+            <h3>동글은 빼고,<br><em>핸드폰으로</em> 조작.</h3>
+            <p>맥북을 쓸 때 USB 동글을 계속 꼈다 빼는 게 불편해서 만들었습니다.</p>
+            <ul class="how"><li>핸드폰 화면을 드래그 → 커서 이동</li><li>탭 또는 L 버튼 → 클릭</li><li>폴더를 클릭해 보세요</li></ul>
+            <p class="note">※ 동작 방식을 보여주는 예시 화면이에요.</p>
+          </div>
+          <div class="pm">
+            <div class="pm-phone">
+              <div class="bar"></div>
+              <div class="pm-pad" id="pmPad" data-drag data-cursor="DRAG"><span>여기를<br>드래그 · 탭</span><i class="dot" id="pmDot"></i></div>
+              <div class="pm-btns"><button type="button" data-b="L">L</button><button type="button" data-b="R">R</button></div>
+            </div>
+            <div>
+              <div class="pm-screen" id="pmScreen" aria-hidden="true">
+                <div class="pm-menu"><span>JJH</span><span id="pmClock">--:--</span></div>
+                <div class="pm-icons">
+                  <div class="pm-icon" data-name="작업"><i></i>작업</div>
+                  <div class="pm-icon" data-name="게임"><i></i>게임</div>
+                  <div class="pm-icon" data-name="음악"><i></i>음악</div>
+                </div>
+                <div class="pm-win" id="pmWin"><p class="wt" id="pmWinT">—</p><p class="wb" id="pmWinB">—</p></div>
+                <i class="pm-cur" id="pmCur"></i>
+              </div>
+              <div class="pm-base"></div>
+              <p class="pm-wire" aria-hidden="true">· · · NO USB DONGLE · · ·</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tabpanel" role="tabpanel" id="panel-vx" aria-labelledby="tab-vx" hidden>
+        <div class="game">
+          <div class="game-head">
+            <div class="demo-txt">
+              <h3>Pixel Isle <em>실제 게임</em></h3>
+              <p>제가 만들고 있는 픽셀 3D 탐험 게임을 그대로 넣었습니다. 지금도 개발 중이에요.</p>
+              <ul class="how"><li>WASD 이동 · SPACE 공격</li><li>F 대화 · T 본뜨기 · Shift 대시 · Esc 메뉴</li><li>모바일은 화면 조이스틱</li></ul>
+            </div>
+            <div class="game-acts">
+              <button class="btn sm ghost" type="button" data-game-full data-cursor="FULL">전체 화면 ⤢</button>
+              <a class="btn sm ghost" href="play/pixel-isle/index.html" target="_blank" rel="noopener" data-cursor="OPEN">새 창으로 ↗</a>
+            </div>
+          </div>
+          <div class="game-frame" data-game="play/pixel-isle/index.html" data-name="Pixel Isle">
+            <button class="game-start" type="button" data-cursor="PLAY"><img src="img/pixel-2.webp" alt="" loading="lazy"><span class="gs-btn">▶ 게임 시작</span><span class="gs-sub">진짜 게임이 이 안에서 실행돼요</span></button>
+          </div>
+          <p class="note">※ 게임 화면을 한 번 눌러야 키보드가 게임으로 들어가요. 탭을 바꾸면 게임이 닫혀요.</p>
+        </div>
+      </div>
+      <div class="tabpanel" role="tabpanel" id="panel-cd" aria-labelledby="tab-cd" hidden>
+        <div class="game">
+          <div class="game-head">
+            <div class="demo-txt">
+              <h3>포켓몬 카드 게임 <em>실제 게임</em></h3>
+              <p>팩을 뜯고, 카드를 모으고, 배틀하는 웹게임을 그대로 넣었습니다.</p>
+              <ul class="how"><li>가입 없이 게스트로 바로 시작</li><li>카드 팩 개봉 · 레어 카드 연출</li><li>카드 사고팔기</li><li>배틀 · 원더픽</li></ul>
+            </div>
+            <div class="game-acts">
+              <button class="btn sm ghost" type="button" data-game-full data-cursor="FULL">전체 화면 ⤢</button>
+              <a class="btn sm ghost" href="play/pokemon-tcg/index.html?guest=1" target="_blank" rel="noopener" data-cursor="OPEN">새 창으로 ↗</a>
+            </div>
+          </div>
+          <div class="game-frame" data-game="play/pokemon-tcg/index.html?guest=1" data-name="포켓몬 카드 게임">
+            <button class="game-start" type="button" data-cursor="PLAY"><img src="img/tcg-1.webp" alt="" loading="lazy"><span class="gs-btn">▶ 게임 시작</span><span class="gs-sub">진짜 게임이 이 안에서 실행돼요</span></button>
+          </div>
+          <p class="note">※ 카드 이미지를 인터넷(포켓몬 TCG API)에서 불러오므로 인터넷 연결이 필요해요. 비공식 팬 프로젝트입니다.</p>
+        </div>
+      </div>
+      <div class="tabpanel" role="tabpanel" id="panel-dx" aria-labelledby="tab-dx" hidden>
+        <div class="game">
+          <div class="game-head">
+            <div class="demo-txt">
+              <h3>AI 포켓몬 도감 <em>체험판</em></h3>
+              <p>Spring 서버로 만든 도감을 서버 없이 브라우저에서 돌아가게 옮겼습니다. 화면과 기능은 원래 그대로예요.</p>
+              <ul class="how"><li>1025종 검색 · 필터 · 정렬</li><li>포켓몬을 눌러 상세 정보 · 익명 댓글</li><li>질문 예: 리자몽 약점 알려줘</li><li>8세대 중 가장 무거운 포켓몬 알려줘</li></ul>
+            </div>
+            <div class="game-acts">
+              <button class="btn sm ghost" type="button" data-game-full data-cursor="FULL">전체 화면 ⤢</button>
+              <a class="btn sm ghost" href="play/pokedex/index.html" target="_blank" rel="noopener" data-cursor="OPEN">새 창으로 ↗</a>
+            </div>
+          </div>
+          <div class="game-frame" data-game="play/pokedex/index.html" data-name="AI 포켓몬 도감">
+            <button class="game-start" type="button" data-cursor="PLAY"><img src="img/dex-1.webp" alt="" loading="lazy"><span class="gs-btn">▶ 도감 열기</span><span class="gs-sub">진짜 도감이 이 안에서 실행돼요</span></button>
+          </div>
+          <p class="note">※ 서버가 없어서 AI 문장 생성 대신 도감 데이터로 답해요. 댓글 · 질문은 이 브라우저에만 저장돼요. 비공식 팬 프로젝트입니다.</p>
+        </div>
+      </div>
+      <div class="tabpanel" role="tabpanel" id="panel-bm" aria-labelledby="tab-bm" hidden>
+        <div class="game">
+          <div class="game-head">
+            <div class="demo-txt">
+              <h3>벤치에서 NBA MVP까지 <em>체험판</em></h3>
+              <p>Flutter 앱 + Spring Boot 서버로 만든 농구 커리어 게임을 서버 없이 브라우저에서 돌아가게 옮겼습니다. 서버의 시즌 · 진로 · 계약 규칙을 앱 안에서 그대로 계산해요.</p>
+              <ul class="how"><li>포지션을 고르고 후보 3명 중 선수 만들기</li><li>시즌 보내기 → 결과 확인 → 진로 · 제안 고르기</li><li>첫 프로 계약은 손가락(마우스)으로 서명</li><li>은퇴하면 랭킹 등록 · 다른 선수와 대결</li></ul>
+            </div>
+            <div class="game-acts">
+              <button class="btn sm ghost" type="button" data-game-full data-cursor="FULL">전체 화면 ⤢</button>
+              <a class="btn sm ghost" href="play/bench-mvp/index.html" target="_blank" rel="noopener" data-cursor="OPEN">새 창으로 ↗</a>
+            </div>
+          </div>
+          <div class="game-frame phone" data-game="play/bench-mvp/index.html" data-name="벤치에서 NBA MVP까지">
+            <button class="game-start" type="button" data-cursor="PLAY"><img src="img/bench-1.webp" alt="" loading="lazy"><span class="gs-btn">▶ 게임 시작</span><span class="gs-sub">진짜 앱이 이 안에서 실행돼요</span></button>
+          </div>
+          <p class="note">※ 서버가 없는 체험판이라 커리어 · 랭킹 · 대결 기록은 이 브라우저에만 저장돼요. 랭킹과 대결 상대는 내 선수와 ‘시연용’ 선수 8명으로 채워져요. 처음 여는 데 몇 초 걸릴 수 있어요.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= ABOUT (벤토 그리드) ======================= -->
+<section class="section" id="about" aria-labelledby="about-h">
+  <div class="container">
+    <header class="sec-head wide reveal">
+      <p class="sec-label">/ ABOUT ME</p>
+      <h2 id="about-h"><span class="mask"><span>안녕하세요, <em>정지훈</em>입니다.</span></span></h2>
+      <p class="sec-desc">새로운 아이디어를 떠올리고 직접 만들어 보는 것을 좋아합니다.</p>
+    </header>
+    <div class="bento">
+      <article class="tile t-prof reveal" data-tilt-on>
+        <div class="win-bar"><span class="dots lit"><i></i><i></i><i></i></span><span class="win-title">C:\JJH\PROFILE.TXT</span><span class="win-num">01</span></div>
+        <div class="prof">
+          <div class="prof-art" data-speed="0.9"><canvas id="idArt" aria-hidden="true"></canvas><p>JJH &amp; CAT · ASCII</p></div>
+          <div>
+            <p class="prof-big">새로운 아이디어를 떠올리고 <em>직접 만들어 보는 것</em>을 좋아합니다.</p>
+            <p class="prof-p">AI에 관심이 많고, 취업을 목표로 <b>Java 공부와 자격증, 포트폴리오</b>를 준비하고 있습니다.</p>
+            <dl class="kv">
+              <div><dt>SCHOOL</dt><dd>서울디지텍고등학교 2학년</dd></div>
+              <div><dt>DREAM</dt><dd>풀스택 개발자</dd></div>
+            </dl>
+          </div>
+        </div>
+      </article>
+      <article class="tile t-stat t-award reveal" style="--d:.05s" data-tilt-on>
+        <p class="t-k">AWARD</p>
+        <p class="t-big"><b data-count="1">0</b>위</p>
+        <p class="t-sub">대상 · 서울시장상 — 출품작 FORTRESS (방과 후 탈출)</p>
+      </article>
+      <article class="tile t-stat reveal" style="--d:.1s" data-tilt-on>
+        <p class="t-k">PROJECTS</p>
+        <p class="t-big"><b data-count="5" data-pad="2">00</b></p>
+        <p class="t-sub">개인 프로젝트 3 · 학교 Spring 수업 1 · 숙련기술진흥원 과정 1</p>
+      </article>
+      <article class="tile t-stat reveal" style="--d:.15s" data-tilt-on>
+        <p class="t-k">CERTS</p>
+        <p class="t-big"><b data-count="1">0</b><small>ITQ</small></p>
+        <p class="t-sub">자격증 1 (ITQ) · 프로그래밍기능사 필기 합격, 실기 준비 중</p>
+      </article>
+      <article class="tile t-now reveal" style="--d:.2s" data-tilt-on>
+        <p class="t-k"><span class="rec"></span>NOW</p>
+        <p class="t-mid">Java 공부<br>자격증 · 포트폴리오</p>
+        <p class="t-sub">그리고 픽셀 3D 게임 개발 중</p>
+      </article>
+      <article class="tile t-words reveal" style="--d:.1s" data-tilt-on>
+        <p class="t-k">주변에서 자주 듣는 말</p>
+        <ul class="words"><li>화목하다</li><li>말이 많다</li><li>예의 바르다</li><li>성실하다</li></ul>
+      </article>
+      <article class="tile t-like reveal" style="--d:.15s" data-tilt-on>
+        <p class="t-k">LIKE</p>
+        <ul class="like-list"><li>친구들과 농구</li><li>혼자 누워서 노래 듣기</li><li>친구들과 디스코드 하며 게임</li><li>친구들과 만나서 수다 떨기</li><li>몸을 움직이는 활동</li></ul>
+      </article>
+      <article class="tile t-stack reveal" style="--d:.1s" data-tilt-on>
+        <p class="t-k">STACK · 써 본 기술</p>
+        <ul class="stack-list"><li>HTML<small>게임 2 · 이 사이트</small></li><li>CSS<small>게임 2 · 이 사이트</small></li><li>JavaScript<small>Pixel Isle · 카드 게임</small></li><li>Java<small>도감 · 농구 서버 · 기능사 필기</small></li><li>Python<small>Pockipad 맥 서버</small></li><li>Swift<small>Pockipad 앱</small></li><li>Dart<small>농구 게임 앱</small></li><li>Flutter<small>농구 게임 앱</small></li></ul>
+        <p class="t-sub">Java는 <b>Spring Boot</b>로 서버를 만들며 쓰고 있어요 — AI 포켓몬 도감, 농구 커리어 게임 서버.</p>
+      </article>
+      <article class="tile t-contact reveal" style="--d:.2s" data-tilt-on>
+        <p class="t-k">CONTACT</p>
+        <div class="acts">
+          <button class="btn sm" type="button" data-copy="jihoon091006.jeong@gmail.com" data-cursor="COPY">이메일 복사</button>
+          <a class="btn sm ghost" href="https://www.instagram.com/jjh_391/" target="_blank" rel="noopener noreferrer" data-cursor="OPEN">Instagram ↗</a>
+          <a class="btn sm ghost" href="https://github.com/JJH391" target="_blank" rel="noopener noreferrer" data-cursor="OPEN">GitHub ↗</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= PROCESS (스티키 + 텍스트 체인지) ======================= -->
+<section class="section" id="process" aria-labelledby="process-h">
+  <div class="container">
+    <header class="sec-head wide reveal">
+      <p class="sec-label">/ HOW I BUILD</p>
+      <h2 id="process-h"><span class="mask"><span>만드는 <em>방식</em></span></span></h2>
+      <p class="sec-desc">AI 바이브 코딩으로 혼자 만듭니다. 제가 맡는 건 아이디어 기획, 수정할 점 찾기, 피드백입니다.</p>
+    </header>
+    <div class="proc">
+      <div class="proc-stage">
+        <div class="win">
+          <div class="win-bar"><span class="dots lit"><i></i><i></i><i></i></span><span class="win-title" id="procTitle">STEP_01.EXE</span><span class="win-num" id="procWho">ME</span></div>
+          <div class="proc-screen">
+            <p class="proc-num" id="procNum">01</p>
+            <pre class="proc-art" id="procArt" aria-hidden="true"></pre>
+            <p class="proc-name" id="procName">아이디어 기획</p>
+            <ol class="proc-dots" aria-hidden="true"><li class="on"></li><li></li><li></li><li></li></ol>
+          </div>
+        </div>
+      </div>
+      <ol class="proc-list">
+        <li class="proc-item" data-step="0"><p class="pi-n">01 · ME</p><h3>아이디어 기획</h3><p>불편함이나 흥미에서 출발해, 무엇을 만들지 정합니다. 맥북 USB 동글을 꼈다 빼는 불편함이 핸드폰 마우스 앱이 됐고, 유튜브에서 본 픽셀 입체 방식이 픽셀 3D 게임이 됐습니다.</p></li>
+        <li class="proc-item" data-step="1"><p class="pi-n">02 · WITH AI</p><h3>만들기</h3><p>바이브 코딩으로 빠르게 형태를 만듭니다. 만드는 건 AI와 함께, 무엇을 만들지는 제가 정합니다.</p></li>
+        <li class="proc-item" data-step="2"><p class="pi-n">03 · ME</p><h3>수정할 점 찾기</h3><p>직접 써 보며 부족한 점을 찾습니다. 예를 들어 픽셀 3D 게임은 맵이 작고 재미가 부족했습니다.</p></li>
+        <li class="proc-item" data-step="3"><p class="pi-n">04 · ME</p><h3>피드백</h3><p>고칠 방향을 정리해 다시 반영합니다. 콘텐츠를 더해 개선했고, 지금도 이 과정을 반복하며 개발 중입니다.</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= DEBUG LOG (문제 해결 기록) ======================= -->
+<section class="section" id="logs" aria-labelledby="logs-h">
+  <div class="container">
+    <header class="sec-head wide reveal">
+      <p class="sec-label">/ DEBUG LOG</p>
+      <h2 id="logs-h"><span class="mask"><span>문제 해결 <em>기록</em></span></span></h2>
+      <p class="sec-desc">만들면서 부딪힌 문제를 이렇게 풀었습니다.</p>
+    </header>
+    <div class="logs">
+      <article class="log reveal" id="log-1" style="--d:0.00s">
+        <div class="win-bar"><span class="dots lit"><i></i><i></i><i></i></span><span class="win-title">LOG_01.TXT</span><span class="win-num">Pockipad</span></div>
+        <ol class="log-steps">
+          <li><b class="lk bug">문제</b><p>아이폰이 서버에 연결돼도 맥 터미널에 연결 메시지가 바로 뜨지 않았습니다.</p></li>
+          <li><b class="lk">원인</b><p>파이썬이 출력을 모아 두었다가 한꺼번에 내보내기 때문(출력 버퍼링)이었습니다.</p></li>
+          <li><b class="lk fix">해결</b><p>한 줄씩 바로 출력하도록 서버 설정을 바꿨습니다.</p></li>
+          <li><b class="lk ok">결과</b><p>연결되는 순간 바로 확인할 수 있어서 통신 테스트가 쉬워졌습니다.</p></li>
+        </ol>
+      </article>
+      <article class="log reveal" id="log-2" style="--d:0.08s">
+        <div class="win-bar"><span class="dots lit"><i></i><i></i><i></i></span><span class="win-title">LOG_02.TXT</span><span class="win-num">Pixel Isle</span></div>
+        <ol class="log-steps">
+          <li><b class="lk bug">문제</b><p>튜토리얼의 대시 단계가 제자리에서 Shift만 눌러도 완료됐습니다.</p></li>
+          <li><b class="lk">원인</b><p>키를 눌렀는지만 보고, 실제로 움직이며 대시했는지는 확인하지 않았습니다.</p></li>
+          <li><b class="lk fix">해결</b><p>직접 플레이 테스트를 하고 피드백 → 제자리면 “움직이면서 대시해 보세요” 안내, 이동 중일 때만 완료.</p></li>
+          <li><b class="lk ok">결과</b><p>다음 플레이 테스트에서 수정된 것을 확인했습니다.</p></li>
+        </ol>
+      </article>
+      <article class="log reveal" id="log-3" style="--d:0.16s">
+        <div class="win-bar"><span class="dots lit"><i></i><i></i><i></i></span><span class="win-title">LOG_03.TXT</span><span class="win-num">AI 포켓몬 도감</span></div>
+        <ol class="log-steps">
+          <li><b class="lk bug">문제</b><p>“8세대 중 가장 무거운 포켓몬” 같은 순위 · 수치 질문에 AI가 틀린 답을 할 수 있었습니다.</p></li>
+          <li><b class="lk">원인</b><p>AI(언어 모델)는 숫자를 그럴듯하게 지어낼 수 있습니다.</p></li>
+          <li><b class="lk fix">해결</b><p>질문을 이름 → 번호 → 도감 지식 → 조건(SQL) → 의미 검색 순서로 나눠, 정확한 값은 DB와 SQL이 정하고 AI는 설명만 맡겼습니다.</p></li>
+          <li><b class="lk ok">결과</b><p>순위는 SQL이 정하고, 데이터에 없는 질문(“나이가 가장 많은 포켓몬은?”)은 지어내지 않습니다. <a href="#case" data-case>코드로 보기 ›</a></p></li>
+        </ol>
+      </article>
+      <article class="log reveal" id="log-4" style="--d:0.24s">
+        <div class="win-bar"><span class="dots lit"><i></i><i></i><i></i></span><span class="win-title">LOG_04.TXT</span><span class="win-num">포트폴리오</span></div>
+        <ol class="log-steps">
+          <li><b class="lk bug">문제</b><p>AI 포켓몬 도감과 농구 커리어 게임은 서버가 켜져 있어야 돌아가서, 포트폴리오에서 바로 써 볼 수 없었습니다.</p></li>
+          <li><b class="lk">원인</b><p>화면은 브라우저에 있지만 데이터와 규칙(검색, 시즌 계산, 계약 등)은 Spring Boot 서버와 DB에 있었고, 서버를 계속 켜 둘 수 없었습니다.</p></li>
+          <li><b class="lk fix">해결</b><p>서버가 하던 일을 브라우저 안으로 옮겼습니다. 도감은 JavaScript로, 농구 게임은 앱(Dart) 안에서 서버 규칙을 그대로 계산하고, 기록은 브라우저에 저장합니다.</p></li>
+          <li><b class="lk ok">결과</b><p>서버 없이도 이 페이지의 <a href="#play" data-tab="3">PLAY</a>에서 작품 4개를 바로 써 볼 수 있습니다.</p></li>
+        </ol>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= ROADMAP ======================= -->
+<section class="section" id="road" aria-labelledby="road-h">
+  <div class="container grid-2">
+    <header class="sec-head sticky reveal">
+      <p class="sec-label">/ ROADMAP</p>
+      <h2 id="road-h"><span class="mask"><span>지나온 길,</span></span><span class="mask"><span><em>갈 길</em></span></span></h2>
+      <p class="sec-desc">꾸준히 배우고,<br>준비하고 있습니다.</p>
+    </header>
+    <ol class="road" id="roadList">
+      <li class="road-line" aria-hidden="true"><i id="roadFill"></i></li>
+      <li class="rd done reveal"><span class="check">✓</span><div><p class="when">1학년 · CERT</p><p class="name">ITQ 취득</p></div></li>
+      <li class="rd done reveal"><span class="check">✓</span><div><p class="when">합격 · CERT</p><p class="name">프로그래밍기능사 필기</p></div></li>
+      <li class="rd now reveal"><span class="check">▶</span><div><p class="when">NOW</p><p class="name">Java 공부 · 자격증 · 포트폴리오 준비</p><p class="sub">그리고 픽셀 3D 게임 개발 중</p></div></li>
+      <li class="rd goal reveal"><span class="check">·</span><div><p class="when">3학년 올라가는 겨울방학 · GOAL</p><p class="name">프로그래밍기능사 실기 취득</p></div></li>
+      <li class="rd goal reveal"><span class="check">·</span><div><p class="when">NEXT · GOAL</p><p class="name">취업</p><p class="sub">지금 준비하는 모든 것의 첫 목표</p></div></li>
+      <li class="rd goal reveal"><span class="check">·</span><div><p class="when">DREAM</p><p class="name">프론트엔드와 백엔드를 아우르는 풀스택 개발자</p><p class="sub">회사에서는 열심히 일해 경제적으로 부족함 없이, 여가에는 친구들과 이야기하고 농구하는 삶을 꿈꿉니다.</p></div></li>
+    </ol>
+  </div>
+</section>
+<div class="marquee mq-c" aria-hidden="true"><div class="mq-track"><span class="mq-set">LET'S TALK <i>■</i> 편하게 연락 주세요 <i>■</i> @jjh_391 <i>■</i> JJH391 <i>■</i> </span></div></div>
+</main>
+
+<!-- ======================= CONTACT ======================= -->
+<footer class="footer" id="contact" aria-labelledby="contact-h">
+  <div class="container">
+    <p class="sec-label">/ CONTACT</p>
+    <h2 class="footer-logo" id="contact-h" data-speed="0.85" aria-label="JJH"><span class="ch" style="--i:0">J</span><span class="ch" style="--i:1">J</span><span class="ch" style="--i:2">H</span></h2>
+    <p class="footer-line reveal">그리고, <em class="ul">더 나은 것</em>을 만들기 위해. 편하게 연락 주세요.</p>
+    <p class="footer-cta reveal"><span class="rec"></span><b>인턴 · 현장실습 · 프로젝트 제안 환영</b></p>
+    <nav class="contact-list reveal" aria-label="연락처">
+      <a class="contact-row" href="https://www.instagram.com/jjh_391/" target="_blank" rel="noopener noreferrer" data-cursor="OPEN"><span class="k">INSTAGRAM</span><span class="v">@jjh_391</span><span class="arr">↗</span></a>
+      <a class="contact-row" href="https://github.com/JJH391" target="_blank" rel="noopener noreferrer" data-cursor="OPEN"><span class="k">GITHUB</span><span class="v">JJH391</span><span class="arr">↗</span></a>
+      <a class="contact-row" href="mailto:jihoon091006.jeong@gmail.com" data-cursor="MAIL"><span class="k">EMAIL</span><span class="v">jihoon091006.jeong@gmail.com</span><span class="arr">↗</span></a>
+    </nav>
+    <div class="c-acts reveal">
+      <button class="btn" type="button" data-copy="jihoon091006.jeong@gmail.com" data-cursor="COPY">이메일 주소 복사</button>
+      <button class="btn ghost" type="button" data-resume data-cursor="PDF">이력서 PDF로 저장</button>
+      <a class="btn ghost web-only" href="resume/" data-cursor="OPEN">이력서 페이지 ↗</a>
+      <button class="btn ghost" type="button" id="replay" data-cursor="REPLAY">↺ 처음부터 다시 보기</button>
+    </div>
+    <div class="footer-bottom">
+      <span>© JJH · 정지훈</span>
+      <span id="clock">LOCAL --:--:--</span>
+      <span class="built">BUILT WITH <b>Vite · GSAP · Lenis · Canvas ASCII · Web Audio</b></span>
+      <button type="button" class="fb-term" data-term data-cursor="SHELL">&gt;_ 터미널로 보기</button>
+      <a class="to-top" href="#home" data-cursor="TOP">▲ TOP</a>
+    </div>
+  </div>
+</footer>
+
+<div class="term-ov" id="termOv" hidden>
+  <div class="term-win win" role="dialog" aria-modal="true" aria-label="JJH 터미널">
+    <div class="win-bar"><span class="dots lit"><i></i><i></i><i></i></span><span class="win-title">C:\JJH\SHELL.EXE</span><button type="button" class="term-x" id="termX" aria-label="닫기">[ESC]</button></div>
+    <div class="term-out" id="termOut" data-lenis-prevent aria-live="polite"></div>
+    <form class="term-in" id="termForm" autocomplete="off">
+      <label for="termInput">C:\JJH&gt;</label>
+      <input id="termInput" type="text" spellcheck="false" autocapitalize="off" aria-label="명령어 입력">
+    </form>
+    <div class="term-chips" id="termChips"></div>
+  </div>
+</div>
+
+<div class="aw-peek" id="awPeek" aria-hidden="true"><div class="win-bar"><span class="dots lit"><i></i><i></i><i></i></span><span class="win-title" id="awPeekT">AWARD_01</span></div><pre id="awPeekArt"></pre><p id="awPeekR"></p></div>
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="스크린샷 크게 보기">
+  <button class="lb-x" id="lbX" type="button" aria-label="닫기">✕</button>
+  <button class="lb-nav prev" id="lbPrev" type="button" aria-label="이전">‹</button>
+  <figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
+  <button class="lb-nav next" id="lbNext" type="button" aria-label="다음">›</button>
+</div>
+<div class="wipe" id="wipe" aria-hidden="true"><div class="wipe-tiles" id="wipeTiles"></div><p class="wipe-label" id="wipeLabel"></p></div>
+
+<button class="fab" type="button" id="fab" data-resume data-cursor="PDF" aria-label="이력서 PDF로 저장"><span>RESUME</span> PDF ↓</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

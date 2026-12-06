@@ -1,0 +1,43 @@
+/* /resume/ 페이지 — 화면에서는 종이처럼, 인쇄하면 A4 한 장 (포트폴리오의 인쇄 스타일과 같은 규칙) */
+* { box-sizing: border-box; }
+html { background: #e9ecf5; }
+body { margin: 0; font-family: "Noto Sans KR", system-ui, sans-serif; color: #111; word-break: keep-all; -webkit-font-smoothing: antialiased; }
+.rs-bar { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 14px; padding: 10px max(16px, calc((100% - 820px) / 2)); background: #090a18; color: #eceef8; }
+.rs-back { color: #c6f432; text-decoration: none; font-size: 14px; }
+.rs-name { flex: 1; font-family: "Silkscreen", monospace; font-size: 12px; letter-spacing: .06em; color: #9598c4; }
+.rs-acts { display: flex; gap: 8px; }
+.rs-acts button { padding: 8px 12px; font: inherit; font-size: 13px; color: #eceef8; background: none; border: 1px solid #363b78; cursor: pointer; }
+.rs-acts button.on { color: #0b0d1a; background: #c6f432; border-color: #c6f432; font-weight: 700; }
+#rsMain { padding: 28px 16px 60px; }
+.rs-loading { text-align: center; color: #555; }
+.resume { width: min(210mm, 100%); min-height: 297mm; margin: 0 auto; padding: 11mm 13mm; background: #fff; box-shadow: 0 6px 30px rgba(20, 24, 60, .15); font-size: 9pt; line-height: 1.4; }
+.resume h1 { margin: 0; font-size: 20pt; font-weight: 900; letter-spacing: -.01em; }
+.resume h2 { margin: 9pt 0 4pt; padding-bottom: 2pt; font-size: 10.5pt; font-weight: 900; border-bottom: 1.5pt solid #111; }
+.resume h3 { margin: 0; font-size: 10pt; font-weight: 700; }
+.resume h3 small { font-weight: 500; color: #555; }
+.resume p, .resume ul { margin: 0 0 1pt; }
+.resume ul { padding-left: 13pt; }
+.rs-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16pt; padding-bottom: 6pt; border-bottom: 3pt solid #111; }
+.rs-sub { color: #444; font-weight: 500; }
+.rs-contact { list-style: none; padding: 0 !important; text-align: right; font-size: 8.8pt; color: #333; }
+.rs-tag { margin-top: 7pt !important; font-weight: 700; }
+.rs-two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18pt; }
+.rs-proj { margin-bottom: 5pt; break-inside: avoid; }
+.rs-meta, .rs-stack { color: #555; font-size: 8.6pt; }
+.rs-proj p b { display: inline-block; min-width: 36pt; color: #333; }
+.rs-foot { margin-top: 8pt !important; font-size: 8pt; color: #777; }
+@media (max-width: 700px) {
+  #rsMain { padding: 0; }
+  .resume { min-height: 0; padding: 18px 16px; box-shadow: none; font-size: 13px; }
+  .rs-head { flex-direction: column; align-items: flex-start; }
+  .rs-contact { text-align: left; }
+  .rs-two { grid-template-columns: 1fr; }
+  .rs-name { display: none; }
+}
+@media print {
+  @page { size: A4; margin: 11mm 13mm; }
+  html, body { background: #fff; }
+  .rs-bar { display: none; }
+  #rsMain { padding: 0; }
+  .resume { width: auto; min-height: 0; padding: 0; box-shadow: none; }
+}
