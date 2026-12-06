@@ -1,8 +1,11 @@
 // 사이트 곳곳(튜너 · 터미널)에서 함께 쓰는 정지훈 정보 — 내용 문서에 있는 사실만
+// 이메일은 페이지 원본에 통째로 적지 않고 실행할 때 조립 (스팸 수집기 대비)
+const rev = t => [...t].reverse().join('');
+export const EMAIL = rev('gnoej.600190noohij') + String.fromCharCode(64) + rev('moc.liamg');
 export const LINKS = {
   instagram: { label: '@jjh_391', href: 'https://www.instagram.com/jjh_391/' },
   github: { label: 'JJH391', href: 'https://github.com/JJH391' },
-  email: { label: 'jihoon091006.jeong@gmail.com', href: 'mailto:jihoon091006.jeong@gmail.com' },
+  email: { label: EMAIL, href: 'mailto:' + EMAIL },
 };
 
 export const PROFILE = {

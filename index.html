@@ -75,7 +75,7 @@
   <div class="m-links">
     <a href="https://www.instagram.com/jjh_391/" target="_blank" rel="noopener noreferrer">INSTAGRAM ↗</a>
     <a href="https://github.com/JJH391" target="_blank" rel="noopener noreferrer">GITHUB ↗</a>
-    <a href="mailto:jihoon091006.jeong@gmail.com">EMAIL ↗</a>
+    <a href="#contact" data-mail>EMAIL ↗</a>
   </div>
 </nav>
 
@@ -153,7 +153,7 @@
             <button class="sk-head" type="button" aria-expanded="false" aria-controls="sk-c" data-cursor="OPEN"><span class="sk-n">C</span><span class="sk-t"><em>서버</em>와 데이터베이스</span><span class="sk-stack">Java · Spring Boot · MySQL</span><i aria-hidden="true"></i></button>
             <div class="sk-body" id="sk-c"><div>
               <p>AI 포켓몬 도감을 <span class="mk">REST API → Controller · Service · Mapper(MyBatis) → MySQL</span> 구조로 만들었고, 농구 게임의 서버도 Spring Boot로 만들었습니다.</p>
-              <p class="sk-proof"><a href="#play" data-tab="3">▶ AI 도감 실행</a><a href="#case" data-case>케이스 스터디 · 구조 · 코드 · ERD</a><a href="#projects">PROJECT 04 · 05</a></p>
+              <p class="sk-proof"><a href="#play" data-tab="3">▶ AI 도감 실행</a><a href="#case" data-case>케이스 스터디 · 구조 · 코드 · ERD</a><a href="#log-4">LOG_04 서버 없이 돌리기</a></p>
             </div></div>
           </li>
           <li class="sk">
@@ -249,7 +249,7 @@
             <p class="p-num">PROJECT 01 · iOS APP</p>
             <h3>Pockipad — 핸드폰 마우스 앱</h3>
             <p class="p-origin">개인 프로젝트</p>
-            <dl><div><dt>계기</dt><dd>맥북에서 USB 동글을 계속 꼈다 빼는 불편함 때문에 제작</dd></div><div><dt>만든 것</dt><dd>아이폰을 맥의 터치패드처럼 쓰는 앱. 같은 Wi-Fi의 맥을 자동으로 찾아 연결하고, 좌·우클릭·드래그·스크롤 버튼을 씁니다.</dd></div><div><dt>더한 것</dt><dd>버튼 위치·크기 편집, 프리셋 저장, 커서 감도, 버튼 색·모양, 배경 사진</dd></div></dl>
+            <dl><div><dt>계기</dt><dd>맥북에서 USB 동글을 계속 꼈다 빼는 불편함 때문에 제작</dd></div><div><dt>만든 것</dt><dd>아이폰을 맥의 터치패드처럼 쓰는 앱. 같은 Wi-Fi의 맥을 자동으로 찾아 연결하고, 좌·우클릭·드래그·스크롤 버튼을 씁니다.</dd></div><div><dt>기능</dt><dd>버튼 위치·크기 편집, 프리셋 저장, 커서 감도, 버튼 색·모양, 배경 사진</dd></div><div><dt>고친 점</dt><dd>연결돼도 맥에 메시지가 바로 안 뜨던 문제(출력 버퍼링)를 한 줄씩 바로 출력하게 고침</dd></div></dl>
             <div class="p-stack"><span class="tag small">Swift (iOS 앱)</span><span class="tag small purple">Python (맥 서버)</span><span class="tag small">WebSocket</span></div>
             <div class="proj-foot"><a class="gh" href="https://github.com/JJH391/Pockipad" target="_blank" rel="noopener noreferrer" data-cursor="OPEN">GitHub ↗</a><a class="try" href="#play" data-tab="0" data-cursor="PLAY">PLAY ›</a></div>
           </div>
@@ -263,7 +263,7 @@
             <p class="p-num">PROJECT 02 · WEB GAME</p>
             <h3>Pixel Isle — 픽셀 3D 게임 <span class="badge">개발 중</span></h3>
             <p class="p-origin">개인 프로젝트</p>
-            <dl><div><dt>계기</dt><dd>유튜브에서 본, 픽셀을 겹쳐 입체로 보이게 하는 방식에 흥미를 느껴 시작</dd></div><div><dt>만든 것</dt><dd>마을과 여러 지역(사막 · 수정 협곡 · 설원 등)을 돌아다니는 탐험 게임. 멀티플레이, 펫, 탈것, 몬스터 포획, 낚시</dd></div><div><dt>고친 점</dt><dd>맵이 작고 재미가 부족했던 점을 콘텐츠를 더해 보완</dd></div></dl>
+            <dl><div><dt>계기</dt><dd>유튜브에서 본, 픽셀을 겹쳐 입체로 보이게 하는 방식에 흥미를 느껴 시작</dd></div><div><dt>만든 것</dt><dd>마을과 여러 지역(사막 · 수정 협곡 · 설원 등)을 돌아다니는 탐험 게임. 멀티플레이, 펫, 탈것, 몬스터 포획, 낚시</dd></div><div><dt>고친 점</dt><dd>맵이 작고 재미가 부족했던 점을 콘텐츠를 더해 보완. 튜토리얼 대시가 제자리에서도 완료되던 버그를 플레이 테스트로 찾아 수정</dd></div></dl>
             <div class="p-stack"><span class="tag small">HTML</span><span class="tag small purple">CSS</span><span class="tag small">JavaScript (Canvas)</span></div>
             <div class="proj-foot"><a class="try" href="#play" data-tab="1" data-cursor="PLAY">PLAY ›</a></div>
           </div>
@@ -291,7 +291,7 @@
             <p class="p-num">PROJECT 04 · WEB SERVICE</p>
             <h3>AI 포켓몬 도감</h3>
             <p class="p-origin">학교 Spring 수업 · 수업 완성본을 주제를 바꿔 확장</p>
-            <dl><div><dt>만든 것</dt><dd>포켓몬 1025종 검색 · 필터 · 정렬, 익명 댓글과 좋아요 · 싫어요, AI에게 질문하기(많이 물어본 질문 TOP 10)</dd></div><div><dt>원칙</dt><dd>정확해야 하는 값(수치 · 순위)은 DB와 코드가 정하고, AI는 설명만 맡깁니다.</dd></div><div><dt>구조</dt><dd>REST API → Controller · Service · Mapper(MyBatis) → MySQL, 로컬 AI(Ollama)로 RAG</dd></div></dl>
+            <dl><div><dt>만든 것</dt><dd>포켓몬 1025종 도감과 AI 질문(RAG) 웹 서비스. REST API → Controller · Service · Mapper(MyBatis) → MySQL</dd></div><div><dt>기능</dt><dd>검색 · 필터 · 정렬, 익명 댓글과 좋아요 · 싫어요, AI에게 질문하기(많이 물어본 질문 TOP 10)</dd></div><div><dt>고친 점</dt><dd>AI가 순위 · 수치를 틀릴 수 있어, 정확한 값은 DB와 코드가 정하고 AI는 설명만 맡기도록 나눔</dd></div></dl>
             <div class="p-stack"><span class="tag small">Java</span><span class="tag small purple">Spring Boot</span><span class="tag small">MyBatis</span><span class="tag small purple">MySQL</span><span class="tag small">Ollama · RAG</span></div>
             <div class="proj-foot"><a class="gh" href="https://github.com/JJH391/spring-ai-pokedex" target="_blank" rel="noopener noreferrer" data-cursor="OPEN">GitHub ↗</a><a class="try cs-btn" href="#case" data-case data-cursor="READ">CASE STUDY ›</a><a class="try" href="#play" data-tab="3" data-cursor="PLAY">PLAY ›</a></div>
           </div>
@@ -305,7 +305,7 @@
             <p class="p-num">PROJECT 05 · MOBILE GAME</p>
             <h3>벤치에서 NBA MVP까지 — 농구 커리어 게임</h3>
             <p class="p-origin">숙련기술진흥원 앱 개발 과정</p>
-            <dl><div><dt>만든 것</dt><dd>고1 벤치 끝자리 선수를 키워 데뷔 · 국가대표 · MVP · 은퇴까지 이어 가는 농구 커리어 게임</dd></div><div><dt>기능</dt><dd>선수 만들기, 시즌 진행 · 진로 선택, 프로 계약 서명, 대표팀, 상점, 랭킹</dd></div><div><dt>참고</dt><dd>축구 게임 ‘벤치에서 발롱까지’를 농구로 옮긴 학습용 작품</dd></div></dl>
+            <dl><div><dt>계기</dt><dd>축구 게임 ‘벤치에서 발롱까지’를 농구로 옮긴 학습용 작품</dd></div><div><dt>만든 것</dt><dd>고1 벤치 끝자리 선수를 키워 데뷔 · 국가대표 · MVP · 은퇴까지 이어 가는 농구 커리어 게임</dd></div><div><dt>기능</dt><dd>선수 만들기, 시즌 진행 · 진로 선택, 프로 계약 서명, 대표팀, 상점, 랭킹</dd></div><div><dt>고친 점</dt><dd>서버가 켜져 있어야 돌던 게임을, 서버 규칙을 앱 안에서 계산하도록 옮겨 서버 없이 실행되게 함</dd></div></dl>
             <div class="p-stack"><span class="tag small">Dart · Flutter (앱)</span><span class="tag small purple">Java · Spring Boot (서버)</span><span class="tag small">H2 DB</span></div>
             <div class="proj-foot"><a class="try" href="#play" data-tab="4" data-cursor="PLAY">PLAY ›</a></div>
           </div>
@@ -510,7 +510,7 @@
       <article class="tile t-contact reveal" style="--d:.2s" data-tilt-on>
         <p class="t-k">CONTACT</p>
         <div class="acts">
-          <button class="btn sm" type="button" data-copy="jihoon091006.jeong@gmail.com" data-cursor="COPY">이메일 복사</button>
+          <button class="btn sm" type="button" data-copy="email" data-cursor="COPY">이메일 복사</button>
           <a class="btn sm ghost" href="https://www.instagram.com/jjh_391/" target="_blank" rel="noopener noreferrer" data-cursor="OPEN">Instagram ↗</a>
           <a class="btn sm ghost" href="https://github.com/JJH391" target="_blank" rel="noopener noreferrer" data-cursor="OPEN">GitHub ↗</a>
         </div>
@@ -611,9 +611,9 @@
       <li class="rd done reveal"><span class="check">✓</span><div><p class="when">1학년 · CERT</p><p class="name">ITQ 취득</p></div></li>
       <li class="rd done reveal"><span class="check">✓</span><div><p class="when">합격 · CERT</p><p class="name">프로그래밍기능사 필기</p></div></li>
       <li class="rd now reveal"><span class="check">▶</span><div><p class="when">NOW</p><p class="name">Java 공부 · 자격증 · 포트폴리오 준비</p><p class="sub">그리고 픽셀 3D 게임 개발 중</p></div></li>
-      <li class="rd goal reveal"><span class="check">·</span><div><p class="when">3학년 올라가는 겨울방학 · GOAL</p><p class="name">프로그래밍기능사 실기 취득</p></div></li>
-      <li class="rd goal reveal"><span class="check">·</span><div><p class="when">NEXT · GOAL</p><p class="name">취업</p><p class="sub">지금 준비하는 모든 것의 첫 목표</p></div></li>
-      <li class="rd goal reveal"><span class="check">·</span><div><p class="when">DREAM</p><p class="name">프론트엔드와 백엔드를 아우르는 풀스택 개발자</p><p class="sub">회사에서는 열심히 일해 경제적으로 부족함 없이, 여가에는 친구들과 이야기하고 농구하는 삶을 꿈꿉니다.</p></div></li>
+      <li class="rd goal reveal"><span class="check">·</span><div><p class="when">2026 겨울방학 (3학년 올라가는) · GOAL <b class="lock">LOCKED</b></p><p class="name">프로그래밍기능사 실기 취득</p></div></li>
+      <li class="rd goal reveal"><span class="check">·</span><div><p class="when">NEXT · GOAL <b class="lock">LOCKED</b></p><p class="name">취업</p><p class="sub">지금 준비하는 모든 것의 첫 목표</p></div></li>
+      <li class="rd goal reveal"><span class="check">·</span><div><p class="when">DREAM <b class="lock">LOCKED</b></p><p class="name">프론트엔드와 백엔드를 아우르는 풀스택 개발자</p><p class="sub">회사에서는 열심히 일해 경제적으로 부족함 없이, 여가에는 친구들과 이야기하고 농구하는 삶을 꿈꿉니다.</p></div></li>
     </ol>
   </div>
 </section>
@@ -630,10 +630,10 @@
     <nav class="contact-list reveal" aria-label="연락처">
       <a class="contact-row" href="https://www.instagram.com/jjh_391/" target="_blank" rel="noopener noreferrer" data-cursor="OPEN"><span class="k">INSTAGRAM</span><span class="v">@jjh_391</span><span class="arr">↗</span></a>
       <a class="contact-row" href="https://github.com/JJH391" target="_blank" rel="noopener noreferrer" data-cursor="OPEN"><span class="k">GITHUB</span><span class="v">JJH391</span><span class="arr">↗</span></a>
-      <a class="contact-row" href="mailto:jihoon091006.jeong@gmail.com" data-cursor="MAIL"><span class="k">EMAIL</span><span class="v">jihoon091006.jeong@gmail.com</span><span class="arr">↗</span></a>
+      <a class="contact-row" href="#contact" data-mail data-cursor="MAIL"><span class="k">EMAIL</span><span class="v" data-mail-text>아래 버튼으로 복사해 주세요</span><span class="arr">↗</span></a>
     </nav>
     <div class="c-acts reveal">
-      <button class="btn" type="button" data-copy="jihoon091006.jeong@gmail.com" data-cursor="COPY">이메일 주소 복사</button>
+      <button class="btn" type="button" data-copy="email" data-cursor="COPY">이메일 주소 복사</button>
       <button class="btn ghost" type="button" data-resume data-cursor="PDF">이력서 PDF로 저장</button>
       <a class="btn ghost web-only" href="resume/" data-cursor="OPEN">이력서 페이지 ↗</a>
       <button class="btn ghost" type="button" id="replay" data-cursor="REPLAY">↺ 처음부터 다시 보기</button>
@@ -669,7 +669,7 @@
 </div>
 <div class="wipe" id="wipe" aria-hidden="true"><div class="wipe-tiles" id="wipeTiles"></div><p class="wipe-label" id="wipeLabel"></p></div>
 
-<button class="fab" type="button" id="fab" data-resume data-cursor="PDF" aria-label="이력서 PDF로 저장"><span>RESUME</span> PDF ↓</button>
+<button class="fab" type="button" id="fab" data-resume data-cursor="PDF" aria-label="이력서 PDF로 저장"><span>RESUME</span> <b class="fab-tx">PDF</b> <i aria-hidden="true">↓</i></button>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>

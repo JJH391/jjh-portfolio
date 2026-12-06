@@ -38,11 +38,14 @@ function initStackHighlight() {
 /* ---------- 떠 있는 이력서 버튼: 첫 화면과 연락 영역에서는 숨김 ---------- */
 function initFab() {
   const fab = $('fab'); if (!fab) return;
-  let past = false, atEnd = false;
-  const set = () => fab.classList.toggle('on', past && !atEnd);
+  let past = false, atEnd = false, inProj = false;
+  const set = () => fab.classList.toggle('on', past && !atEnd && !inProj);
+  // 프로젝트 가로 스크롤 중에는 카드의 PLAY · 진행 표시와 겹치므로 숨김
+  const hs = document.getElementById('projects'), pin = hs.parentElement.classList.contains('pin-spacer') ? hs.parentElement : hs;
+  ScrollTrigger.create({ trigger: pin, start: 'top 90%', end: 'bottom 10%', onToggle: s => { inProj = s.isActive; set(); } });
   // end: 'max' → 시작점을 지난 뒤로는 계속 활성
   ScrollTrigger.create({ trigger: '#brief', start: 'top 80%', end: 'max', onToggle: s => { past = s.isActive; set(); } });
-  ScrollTrigger.create({ trigger: '#contact', start: 'top 85%', end: 'max', onToggle: s => { atEnd = s.isActive; set(); } });
+  ScrollTrigger.create({ trigger: '#road', start: 'bottom 70%', end: 'max', onToggle: s => { atEnd = s.isActive; set(); } });
 }
 
 /* ---------- 코나미 커맨드 ↑↑↓↓←→←→BA ---------- */

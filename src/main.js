@@ -20,6 +20,7 @@ import { initTextFx } from './modules/textfx.js';
 import { initTheme } from './modules/theme.js';
 import { createCaseStudy } from './modules/casestudy.js';
 import { initExtras } from './modules/extras.js';
+import { EMAIL } from './content.js';
 import { initMarquees, initCounters, initTilt, initMagnetic, initAwardPeek, initProcess, initParallax, createWipe } from './modules/motion.js';
 
 const pointer = { x: -9999, y: -9999, on: false };
@@ -43,8 +44,11 @@ const LABELS = { home: 'HOME', brief: '30 SEC BRIEF', awards: 'AWARDS', projects
 function navigate(id) {
   const t = $(id); if (!t) return;
   const near = Math.abs(t.getBoundingClientRect().top) < innerHeight * 1.2;
-  if (near) scroll.goToId(id);
-  else wipe(`> ${LABELS[id] || (id === 'cando' ? 'SKILL TREE' : id.replace('-', '_').toUpperCase())}`, () => scroll.goToId(id, true));
+  // 점프로 도착한 섹션은 등장 애니메이션을 기다리지 않고 바로 보이게
+  const sec = t.closest('section, footer') || t;
+  const show = () => sec.querySelectorAll('.reveal').forEach(el => el.classList.add('in', 'done'));
+  if (near) { scroll.goToId(id); show(); }
+  else wipe(`> ${LABELS[id] || (id === 'cando' ? 'SKILL TREE' : id.replace('-', '_').toUpperCase())}`, () => { show(); scroll.goToId(id, true); });
   // 문제 해결 기록으로 바로 가면 그 기록 창을 잠깐 깜빡여 표시
   if (t.classList.contains('log')) { t.classList.remove('ping'); setTimeout(() => t.classList.add('ping'), near ? 700 : 1100); setTimeout(() => t.classList.remove('ping'), 3200); }
 }
@@ -76,9 +80,11 @@ document.addEventListener('click', e => {
   navigate(id);
 });
 
-/* ---------- 복사 / 사운드 / 다시 보기 ---------- */
+/* ---------- 이메일 (원본에는 없고 여기서 채움) · 복사 / 사운드 / 다시 보기 ---------- */
+document.querySelectorAll('[data-mail]').forEach(a => { a.href = 'mailto:' + EMAIL; });
+document.querySelectorAll('[data-mail-text]').forEach(el => { el.textContent = EMAIL; });
 document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', async () => {
-  const ok = await copyText(b.dataset.copy);
+  const ok = await copyText(b.dataset.copy === 'email' ? EMAIL : b.dataset.copy);
   toast(ok ? 'EMAIL COPIED ✓' : '복사하지 못했어요');
   if (ok) { sound.play('win'); burst(b, { count: 40, spread: 60 }); }
 }));

@@ -1,5 +1,5 @@
 // PLAY.EXE — 탭 / 핸드폰 마우스(예시) / 실제 작품 4개(Pixel Isle · 포켓몬 카드 · AI 도감 · 농구 커리어, iframe)
-import { $, clamp } from '../lib/util.js';
+import { $, clamp, REDUCE } from '../lib/util.js';
 import { ARROW, spriteSVG } from '../lib/sprites.js';
 import { sound } from './sound.js';
 
@@ -44,7 +44,7 @@ export function createPlay() {
     else win.classList.remove('show');
   }
   const dotAt = e => { const r = pad.getBoundingClientRect(); dot.style.left = (e.clientX - r.left) + 'px'; dot.style.top = (e.clientY - r.top) + 'px'; };
-  pad.addEventListener('pointerdown', e => { e.preventDefault(); pad.setPointerCapture(e.pointerId); PM.last = [e.clientX, e.clientY]; PM.moved = 0; pad.classList.add('touch'); dotAt(e); });
+  pad.addEventListener('pointerdown', e => { stopDemo(); e.preventDefault(); pad.setPointerCapture(e.pointerId); PM.last = [e.clientX, e.clientY]; PM.moved = 0; pad.classList.add('touch'); dotAt(e); });
   pad.addEventListener('pointermove', e => {
     if (!PM.last) return;
     const dx = e.clientX - PM.last[0], dy = e.clientY - PM.last[1]; PM.last = [e.clientX, e.clientY]; PM.moved += Math.abs(dx) + Math.abs(dy);
@@ -55,6 +55,28 @@ export function createPlay() {
   pad.addEventListener('pointerup', pmEnd); pad.addEventListener('pointercancel', pmEnd);
   document.querySelectorAll('.pm-btns button').forEach(b => b.addEventListener('click', () => click(b.dataset.b === 'R')));
   pmRender();
+
+  /* 처음 보일 때 한 번: 가상 손가락이 패드를 드래그해 '작업' 폴더를 눌러 보임 (읽지 않아도 사용법이 보이게) */
+  let demoDone = false, demoT = 0;
+  function stopDemo() { clearInterval(demoT); pad.classList.remove('auto'); }
+  function autoDemo() {
+    if (demoDone || REDUCE) return; demoDone = true;
+    const sr = screen.getBoundingClientRect(), ir = icons[0].getBoundingClientRect(), pr = pad.getBoundingClientRect();
+    const sx = PM.x, sy = PM.y, tx = (ir.left + ir.width / 2 - sr.left) / sr.width, ty = (ir.top + ir.height * .4 - sr.top) / sr.height;
+    const x0 = pr.width * .7, y0 = pr.height * .7, dx = (tx - sx) * sr.width / 1.9, dy = (ty - sy) * sr.height / 1.9;
+    pad.classList.add('touch', 'auto');
+    let k = 0; const N = 40;
+    demoT = setInterval(() => {
+      k++; const e = 1 - Math.pow(1 - k / N, 3);
+      PM.x = sx + (tx - sx) * e; PM.y = sy + (ty - sy) * e;
+      dot.style.left = clamp(x0 + dx * e, 8, pr.width - 8) + 'px'; dot.style.top = clamp(y0 + dy * e, 8, pr.height - 8) + 'px';
+      pmRender(); hit();
+      if (k < N) return;
+      clearInterval(demoT);
+      setTimeout(() => { if (!pad.classList.contains('auto')) return; click(false); pad.classList.remove('touch', 'auto'); }, 380);
+    }, 30);
+  }
+  new IntersectionObserver(([en], io) => { if (en.isIntersecting && !$('panel-pm').hidden) { io.disconnect(); setTimeout(autoDemo, 500); } }, { threshold: .7 }).observe(pad);
 
   /* ---------- 실제 게임 (iframe, 누를 때만 불러옴) ---------- */
   const frames = [...document.querySelectorAll('[data-game]')];
