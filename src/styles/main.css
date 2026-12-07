@@ -1162,6 +1162,40 @@ html[data-theme="light"] .holo.lit::after { opacity: .32; }
 .pm-pad.auto::after { content: "자동 시연 중 · 직접 드래그해 보세요"; position: absolute; left: 0; right: 0; bottom: 8px; font-size: 11px; color: var(--lime-tx); }
 .lock { display: inline-block; margin-left: 6px; padding: 0 5px; font-family: var(--font-px); font-size: 9.5px; font-weight: 400; letter-spacing: .06em; color: var(--dim); border: 1px dashed var(--line-2); }
 .rd.goal:not(.lit) .name { opacity: .7; }
+/* ---------- 마이크로 인터랙션 (디자인 용어 릴스 적용) ---------- */
+/* 원형 진행 게이지 + 오빗 모티프 */
+.ring { width: 22px; height: 22px; margin-right: 7px; vertical-align: -7px; overflow: visible; }
+.r-track { fill: none; stroke: var(--line-2); stroke-width: 1.6; stroke-dasharray: 1.4 2.2; }
+.r-arc { fill: none; stroke: var(--lime); stroke-width: 2.4; stroke-dasharray: 100; stroke-dashoffset: 100; transform: rotate(-90deg); transform-origin: 12px 12px; transition: stroke-dashoffset .8s cubic-bezier(.65,0,.35,1); }
+.r-orb { transform-origin: 12px 12px; transition: transform .8s cubic-bezier(.65,0,.35,1); }
+.r-orb circle { fill: var(--lime); filter: drop-shadow(0 0 3px var(--lime)); }
+.nav-meta.done .ring { filter: drop-shadow(0 0 6px var(--lime)); }
+.nav-meta.done .r-track { stroke: var(--lime); stroke-dasharray: none; opacity: .4; }
+/* 프레스 피드백: 누르면 버튼이 눌려 들어감 */
+.q-opt:active, .nav-btn:active, .nav-toggle:active, .btn:active, .fab:active { translate: 2px 2px !important; box-shadow: none !important; transition-duration: .05s; }
+/* 완료 상태 */
+.q-opt.clear { border-color: rgb(198 244 50 / .35); }
+.q-opt.clear kbd { color: #0b0d1a; background: var(--lime); border-color: var(--lime); }
+.q-opt.clear kbd { display: block; top: auto; bottom: 8px; font-size: 0; }
+.q-opt.clear kbd::after { content: "✓ CLEAR"; font-size: 10px; }
+@media (max-width: 600px) { .q-opt.clear kbd { top: 8px; bottom: auto; } .q-opt.clear kbd::after { content: "✓"; } }
+.q-opt.pop { animation: qPop .45s cubic-bezier(.34,1.56,.64,1); }
+@keyframes qPop { 40% { scale: 1.06; } }
+/* 스태거 글로우 플래시 (2번 반복) */
+.q-opt.flash { animation: qFlash .55s ease-out var(--sd, 0s) 2; }
+@keyframes qFlash { 30% { box-shadow: 0 0 26px 4px rgba(255,255,255,.75), inset 0 0 18px rgba(255,255,255,.55); background: rgba(255,255,255,.22); border-color: #fff; } }
+/* 넛지: 숨 쉬듯 빛남 */
+.q-opt.nudge { animation: qNudge 2.2s ease-in-out infinite; }
+@keyframes qNudge { 50% { border-color: var(--lime); box-shadow: 0 0 0 1px var(--lime), 0 0 22px rgba(198,244,50,.35); } }
+/* 색수차 글리치 */
+.hero h1 .name.rgb { animation: rgbSplit .55s steps(2, end); }
+@keyframes rgbSplit {
+  0% { text-shadow: -4px 0 #ff2a6d, 4px 0 #05d9e8, 4px 4px 0 var(--violet); }
+  30% { text-shadow: 5px 1px #ff2a6d, -5px -1px #05d9e8, 4px 4px 0 var(--violet); translate: 1px 0; }
+  60% { text-shadow: -2px 0 #ff2a6d, 2px 0 #05d9e8, 4px 4px 0 var(--violet); translate: -1px 0; }
+}
+@media (prefers-reduced-motion: reduce) { .q-opt.flash, .q-opt.pop, .q-opt.nudge { animation: none; } .r-arc, .r-orb { transition: none; } }
+
 /* =========================================================
    아침 테마 (라이트) — 밤하늘 대신 해 뜨는 맑은 아침. html[data-theme="light"]
    게임 · 터미널 · 스크린샷 같은 '화면'은 모니터처럼 어두운 채로 둔다.

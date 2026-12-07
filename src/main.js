@@ -20,6 +20,7 @@ import { initTextFx } from './modules/textfx.js';
 import { initTheme } from './modules/theme.js';
 import { createCaseStudy } from './modules/casestudy.js';
 import { initExtras } from './modules/extras.js';
+import { initMicroFx } from './modules/microfx.js';
 import { EMAIL } from './content.js';
 import { initMarquees, initCounters, initTilt, initMagnetic, initAwardPeek, initProcess, initParallax, createWipe } from './modules/motion.js';
 
@@ -60,6 +61,7 @@ initSideNav(LABELS);
 if (import.meta.env.MODE === 'file') document.querySelectorAll('.web-only').forEach(el => el.remove());
 initTextFx();
 initExtras();
+initMicroFx();
 
 /* ---------- 메뉴 / 앵커 ---------- */
 const mmenu = $('mmenu'), toggle = $('navToggle');

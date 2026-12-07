@@ -53,11 +53,17 @@ export function createScroll() {
 
   /* ---------- 진행 바 / 네비 ---------- */
   const nav = $('nav'), progress = $('progress'), pct = $('pct'), sky = $('sky');
+  const rArc = $('rArc'), rOrb = $('rOrb'), navMeta = $('navMeta');
   ScrollTrigger.create({
     start: 0, end: 'max',
     onUpdate(self) {
       progress.style.transform = `scaleX(${self.progress.toFixed(4)})`;
       pct.textContent = String(Math.round(self.progress * 100)).padStart(3, '0');
+      // 원형 진행 게이지 + 오빗 모티프: 호가 시계 방향으로 차오르고, 끝의 점이 궤도를 따라 이동
+      const p = self.progress * 100;
+      rArc.style.strokeDashoffset = (100 - p).toFixed(2);
+      rOrb.style.transform = `rotate(${(p * 3.6).toFixed(1)}deg)`;
+      navMeta.classList.toggle('done', p > 99.5);
       nav.classList.toggle('scrolled', self.scroll() > 10);
       sky.style.opacity = (1 - Math.min(1, self.scroll() / (innerHeight * 1.1))).toFixed(3);
     },
