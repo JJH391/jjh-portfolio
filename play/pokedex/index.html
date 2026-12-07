@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI 포켓몬 도감 · 체험판</title>
+  <!-- 픽셀 글꼴 Galmuri (SIL OFL). 인터넷이 안 되면 기본 글꼴로 보임 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .trial{margin:0 0 12px;padding:8px 12px;border:2px dashed currentColor;border-radius:8px;font-size:13px;line-height:1.5;opacity:.85}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="title">
+      <span class="lens" aria-hidden="true"></span>
+      <div>
+        <h1>AI 포켓몬 도감</h1>
+        <p>1025종 검색 · 익명 댓글 · 질문 (서버 없는 체험판)</p>
+      </div>
+      <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
+    </div>
+    <nav>
+      <button type="button" data-tab="dex" class="active">📖 도감</button>
+      <button type="button" data-tab="ask">💬 AI에게 질문</button>
+    </nav>
+  </header>
+
+  <main>
+    <p class="trial">🧪 서버 없는 체험판: 원래는 Spring Boot 서버 + MySQL + AI(Ollama)로 돌아가요. 여기서는 같은 화면을 브라우저 안에서만 돌려서, AI 문장 생성 대신 도감 데이터로 답하고 댓글·질문은 이 브라우저에만 저장돼요.</p>
+    <p id="status" role="status" aria-live="polite"></p>
+
+    <section id="tab-dex">
+      <form id="filter-form" class="panel">
+        <input name="keyword" maxlength="20" placeholder="이름 검색 (예: 피카)" aria-label="이름 검색">
+        <select name="version" aria-label="버전">
+          <option value="">기본 도감</option><option>메가진화</option><option>원시회귀</option><option>거다이맥스</option>
+          <option>리전폼</option><option>테라스탈</option><option value="폼">그 밖의 폼</option>
+          <option value="paradox:전체">패러독스 전체</option><option value="paradox:고대">고대 패러독스</option>
+          <option value="paradox:미래">미래 패러독스</option>
+        </select>
+        <select name="generation" aria-label="세대"><option value="">전체 세대</option></select>
+        <select name="type" aria-label="타입"><option value="">전체 타입</option></select>
+        <select name="category" aria-label="구분">
+          <option value="">전체 구분</option><option>일반</option><option>전설</option><option>환상</option><option>베이비</option>
+        </select>
+        <select name="sort" aria-label="정렬">
+          <option value="number:asc">번호순</option>
+          <option value="weight:desc">무거운 순</option><option value="weight:asc">가벼운 순</option>
+          <option value="height:desc">키 큰 순</option><option value="speed:desc">빠른 순</option>
+          <option value="attack:desc">공격 높은 순</option><option value="total:desc">종족값 합계 순</option>
+        </select>
+        <button type="submit">검색</button>
+      </form>
+      <p id="total" class="muted"></p>
+      <p id="version-note" class="muted"></p>
+      <ul id="cards"></ul>
+      <div class="pager">
+        <button id="prev" type="button" class="sub">← 이전</button>
+        <span id="page"></span>
+        <button id="next" type="button" class="sub">다음 →</button>
+      </div>
+    </section>
+
+    <section id="tab-ask" hidden>
+      <div class="panel">
+        <form id="ask-form">
+          <input id="question" maxlength="200" required placeholder="예: 꼬리에 불꽃이 있는 포켓몬은?" aria-label="질문">
+          <button id="ask" type="submit">물어보기</button>
+        </form>
+        <h2 class="popular-title">🔥 많이 물어본 질문 TOP 10</h2>
+        <ol id="popular"></ol>
+      </div>
+      <ul id="questions"></ul>
+    </section>
+
+    <p class="notice">답변은 틀릴 수 있습니다. 댓글에 개인정보나 남을 비난하는 말을 적지 마세요.<br>
+      학습용 비공식 팬 프로젝트입니다. 데이터: PokeAPI. Pokémon © Nintendo · Creatures · GAME FREAK.</p>
+  </main>
+
+  <!-- 상세 창: 포켓몬 정보 + 익명 댓글 -->
+  <dialog id="detail">
+    <button id="close" type="button" aria-label="닫기">✕</button>
+    <div id="hero"></div>
+    <div class="body">
+      <dl id="info"></dl>
+      <h3>종족값</h3>
+      <div id="stats"></div>
+      <div id="paradox-section" hidden>
+        <h3>패러독스</h3>
+        <div id="paradox" class="sources"></div>
+      </div>
+      <div id="forms-section" hidden>
+        <h3 id="forms-title">다른 모습</h3>
+        <ul id="forms"></ul>
+      </div>
+      <h3>도감 설명</h3>
+      <ul id="description"></ul>
+      <h3 id="comment-title">익명 댓글</h3>
+      <ul id="comments"></ul>
+      <form id="comment-form">
+        <input id="comment" maxlength="100" required placeholder="익명 댓글 (1~100자)" aria-label="댓글">
+        <button id="comment-send" type="submit">등록</button>
+      </form>
+      <p id="comment-status" role="status"></p>
+    </div>
+  </dialog>
+
+  <!-- 화면이 어떤 REST API를 호출하는지 보여주는 학습용 창 -->
+  <details id="api-log">
+    <summary>🔌 API 호출 기록</summary>
+    <ol></ol>
+  </details>
+  <script src="data.js"></script>
+  <script src="fake-api.js"></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
